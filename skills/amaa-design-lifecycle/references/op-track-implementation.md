@@ -40,7 +40,7 @@ Use this operation when:
 When implementation begins, transition the design state:
 
 ```bash
-python scripts/amaa_design_lifecycle.py --uuid <UUID> --status implemented
+python scripts/amaa_design_lifecycle.py status --uuid <UUID> --status implemented
 ```
 
 ### Step 2: Monitor Implementation Progress
@@ -120,7 +120,7 @@ Copy this checklist and track your progress:
 
 ```bash
 # Step 1: Begin implementation
-python scripts/amaa_design_lifecycle.py --uuid design-auth-20260130-abc123 --status implemented
+python scripts/amaa_design_lifecycle.py status --uuid design-auth-20260130-abc123 --status implemented
 # Output: State transitioned: APPROVED -> IMPLEMENTED
 
 # Step 2: Check progress (weekly)

@@ -53,7 +53,7 @@ Required sections:
 Transition the design from DRAFT to REVIEW state:
 
 ```bash
-python scripts/amaa_design_lifecycle.py --uuid <UUID> --status review
+python scripts/amaa_design_lifecycle.py status --uuid <UUID> --status review
 ```
 
 This command:
@@ -117,7 +117,7 @@ Copy this checklist and track your progress:
 # Output: Completeness check passed. 8/8 required sections complete.
 
 # Step 2: Transition to REVIEW
-python scripts/amaa_design_lifecycle.py --uuid design-auth-20260130-abc123 --status review
+python scripts/amaa_design_lifecycle.py status --uuid design-auth-20260130-abc123 --status review
 # Output: State transitioned: DRAFT -> REVIEW
 
 # Step 3: Create review request

@@ -209,7 +209,7 @@ Copy this checklist and track your progress:
 ```bash
 # Create new design - starts in DRAFT
 python scripts/amaa_design_lifecycle.py history --uuid design-api-20260130-abc123
-# Output: Current state: DRAFT
+# history shows the transition log — its latest entry is the current state (DRAFT)
 
 # Complete draft, submit for review
 python scripts/amaa_design_lifecycle.py status --uuid design-api-20260130-abc123 --status review
@@ -233,7 +233,7 @@ python scripts/amaa_design_lifecycle.py archive --uuid design-api-20260130-abc12
 ```bash
 # Design is in REVIEW but needs major changes
 python scripts/amaa_design_lifecycle.py history --uuid design-api-20260130-abc123
-# Output: Current state: REVIEW
+# history shows the transition log — its latest entry is the current state (REVIEW)
 
 # Return to DRAFT for revision
 python scripts/amaa_design_lifecycle.py status --uuid design-api-20260130-abc123 --status draft
@@ -249,7 +249,7 @@ python scripts/amaa_design_lifecycle.py status --uuid design-api-20260130-abc123
 ```bash
 # Design is IMPLEMENTED; a MEMBER surfaced a design flaw via ORCH
 python scripts/amaa_design_lifecycle.py history --uuid design-api-20260130-abc123
-# Output: Current state: IMPLEMENTED
+# The history log shows IMPLEMENTED as the latest recorded state
 
 # Pull the design back to REVIEW to redesign
 python scripts/amaa_design_lifecycle.py status --uuid design-api-20260130-abc123 --status review

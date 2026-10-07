@@ -588,3 +588,13 @@ class TestExitCodes:
             "--project-root", str(project_dir),
         )
         assert result.returncode == 1
+
+
+def test_validator_statuses_match_lifecycle():
+    import sys
+    from pathlib import Path
+    scripts = Path(__file__).parent.parent / "scripts"
+    sys.path.insert(0, str(scripts))
+    import amaa_design_lifecycle as lifecycle
+    import amaa_design_validate as validator
+    assert set(validator.VALID_STATUSES) == set(lifecycle.VALID_STATUSES)

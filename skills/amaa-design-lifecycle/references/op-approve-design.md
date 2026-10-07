@@ -41,7 +41,7 @@ Check that all review comments have been addressed:
 python scripts/amaa_design_search.py --uuid <UUID> --output content  # read status + review section
 ```
 
-Expected output: "All review comments resolved. Ready for approval."
+Expected output: the doc shows its status and review section — read them and confirm every comment is resolved
 
 ### Step 2: Collect Reviewer Approvals
 
@@ -60,7 +60,7 @@ At minimum, require approval from:
 Transition the design from REVIEW to APPROVED:
 
 ```bash
-python scripts/amaa_design_lifecycle.py --uuid <UUID> --status approved
+python scripts/amaa_design_lifecycle.py status --uuid <UUID> --status approved
 ```
 
 This command:
@@ -117,7 +117,7 @@ Copy this checklist and track your progress:
 ```bash
 # Step 1: Check review status
 python scripts/amaa_design_search.py --uuid design-auth-20260130-abc123 --output content
-# Output: All 5 review comments resolved. Ready for approval.
+# Read the review section: confirm all review comments are resolved
 
 # Step 2: List approvals
 # List approvals by reading the doc's `## Approval log` section
@@ -127,7 +127,7 @@ python scripts/amaa_design_search.py --uuid design-auth-20260130-abc123 --output
 # - BackendLead: APPROVED (2026-02-05)
 
 # Step 3: Transition to APPROVED
-python scripts/amaa_design_lifecycle.py --uuid design-auth-20260130-abc123 --status approved
+python scripts/amaa_design_lifecycle.py status --uuid design-auth-20260130-abc123 --status approved
 # Output: State transitioned: REVIEW -> APPROVED
 
 # Step 4: Create implementation tasks
