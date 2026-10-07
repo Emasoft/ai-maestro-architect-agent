@@ -38,16 +38,16 @@ Use this operation when:
 Design UUIDs follow the pattern:
 
 ```
-<type>-<feature-slug>-<YYYYMMDD>-<unique-id>
+PREFIX-TYPE-YYYYMMDD-HEX8
 ```
 
 Components:
-- **type**: Document type (design, pdr, spec, feature, decision, architecture)
-- **feature-slug**: Kebab-case name describing the feature
-- **YYYYMMDD**: Creation date in ISO format
-- **unique-id**: 6-character alphanumeric unique identifier
+- **PREFIX**: Project prefix from patterns.md (`uuid_prefix:`, default PROJ)
+- **TYPE**: Document type (DESIGN, SPEC, PLAN, ADR)
+- **YYYYMMDD**: Creation date
+- **HEX8**: 8 hex chars from UUID v4 (`uuid4().hex[:8]`)
 
-Example: `design-user-authentication-20260130-7f3a2b4c`
+Example: `PROJ-DESIGN-20260130-7f3a2b4c`
 
 ### Step 2: Generate UUID Using Script
 
@@ -130,11 +130,9 @@ updated: 2026-01-30
 
 | Rule | Description | Valid Example | Invalid Example |
 |------|-------------|---------------|-----------------|
-| Type prefix | Must be valid document type | `design-...` | `random-...` |
-| Feature slug | Lowercase, kebab-case | `user-auth` | `UserAuth`, `user_auth` |
 | Date format | YYYYMMDD | `20260130` | `2026-01-30`, `01302026` |
-| Unique suffix | 6 alphanumeric | `abc123` | `abc`, `abcdefgh` |
-| No spaces | Entire UUID has no spaces | `design-api-20260130-abc123` | `design api 20260130 abc123` |
+| Hex suffix | Exactly 8 hex chars | `7f3a2b4c` | `abc` (too short), `abcdefghij` (too long), `xyz` (non-hex) |
+| No spaces | Entire UUID has no spaces | `PROJ-DESIGN-20260130-7f3a2b4c` | `PROJ DESIGN 20260130 7f3a2b4c` |
 
 ## Error Handling
 

@@ -120,11 +120,11 @@ Copy this checklist and track your progress:
 
 ```bash
 # Step 1: Begin implementation
-python scripts/amaa_design_lifecycle.py status --uuid design-auth-20260130-abc123 --status implemented
+python scripts/amaa_design_lifecycle.py status --uuid PROJ-DESIGN-20260130-7f3a2b4c --status implemented
 # Status: approved -> implemented
 
 # Step 2: Check progress (weekly)
-python scripts/amaa_design_search.py --uuid design-auth-20260130-abc123 --output content
+python scripts/amaa_design_search.py --uuid PROJ-DESIGN-20260130-7f3a2b4c --output content
 # search --output content prints the document itself — read its task checkboxes to compute progress
 # Step 3: Record a deviation
 # Record the deviation as a dated note under `## Deviations` in the design doc
@@ -136,6 +136,7 @@ python scripts/amaa_design_search.py --uuid design-auth-20260130-abc123 --output
   --requirement "REQ-AUTH-001" \
   --artifact "src/auth/service.py:authenticate()"
 
+```
 ### Example: Deviation Record Format
 
 ```markdown

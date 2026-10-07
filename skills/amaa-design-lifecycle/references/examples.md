@@ -95,7 +95,7 @@ Files created:
 ## Example 3: Create and Submit Design for Review (Lifecycle)
 
 ```
-1. Generate UUID: design-auth-20260130-abc123
+1. Generate UUID: PROJ-DESIGN-20260130-7f3a2b4c
 2. Create design from template
 3. Set state: DRAFT
 4. Register in design/requirements/index.json

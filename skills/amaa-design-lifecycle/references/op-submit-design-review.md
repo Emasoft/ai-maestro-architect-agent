@@ -117,7 +117,7 @@ Copy this checklist and track your progress:
 # (no command — check against the checklist; no output line exists)
 
 # Step 2: Transition to REVIEW
-python scripts/amaa_design_lifecycle.py status --uuid design-auth-20260130-abc123 --status review
+python scripts/amaa_design_lifecycle.py status --uuid PROJ-DESIGN-20260130-7f3a2b4c --status review
 # Status: draft -> review
 
 # Step 3: Create review request
@@ -139,7 +139,7 @@ The review request is documented in the design file or a separate review file:
 ```markdown
 ## Review Request
 
-**Design UUID:** design-auth-20260130-abc123
+**Design UUID:** PROJ-DESIGN-20260130-7f3a2b4c
 **Submitted:** 2026-01-30
 **Deadline:** 2026-02-07
 **Scope:** Full architecture review

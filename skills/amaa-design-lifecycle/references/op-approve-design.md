@@ -116,14 +116,14 @@ Copy this checklist and track your progress:
 
 ```bash
 # Step 1: Check review status
-python scripts/amaa_design_search.py --uuid design-auth-20260130-abc123 --output content
+python scripts/amaa_design_search.py --uuid PROJ-DESIGN-20260130-7f3a2b4c --output content
 # Read the review section: confirm all review comments are resolved
 
 # Step 2: List approvals
 # List approvals by reading the doc's `## Approval log` section
 
 # Step 3: Transition to APPROVED
-python scripts/amaa_design_lifecycle.py status --uuid design-auth-20260130-abc123 --status approved
+python scripts/amaa_design_lifecycle.py status --uuid PROJ-DESIGN-20260130-7f3a2b4c --status approved
 # Status: review -> approved
 
 # Step 4: Create implementation tasks

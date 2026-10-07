@@ -106,7 +106,7 @@ Copy this checklist and track your progress:
 # write the report yourself; it lives wherever the template directs — no tool prints a path
 
 # Step 3: Archive (the archive subcommand — only reachable from IMPLEMENTED/DEPRECATED/SUPERSEDED)
-python scripts/amaa_design_lifecycle.py archive --uuid design-auth-20260130-abc123 --reason "Implementation complete"
+python scripts/amaa_design_lifecycle.py archive --uuid PROJ-DESIGN-20260130-7f3a2b4c --reason "Implementation complete"
 # Reason: Implementation complete
 # (no further output — the path above IS the printed location)
 ```
@@ -116,7 +116,7 @@ python scripts/amaa_design_lifecycle.py archive --uuid design-auth-20260130-abc1
 ```markdown
 # Design Completion Report
 
-**Design UUID:** design-auth-20260130-abc123
+**Design UUID:** PROJ-DESIGN-20260130-7f3a2b4c
 **Title:** User Authentication System Design
 **Completed:** 2026-02-20
 

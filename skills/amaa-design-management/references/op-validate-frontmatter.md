@@ -166,10 +166,11 @@ python scripts/amaa_design_validate.py --all --type pdr --verbose
 ### Example 3: JSON Output for CI/CD
 
 ```bash
-python scripts/amaa_design_validate.py --all --format json
+python scripts/amaa_design_validate.py --all --output json
 # Real output shape: {"total": 5, "passed": 4, "failed": 1, "errors": [{"file": "...", "error": "..."}]} — no "warnings" key, error entries carry a single "error" string
 
 
+```
 ### Example 4: Common Validation Errors and Fixes
 
 **Error: Missing required field**

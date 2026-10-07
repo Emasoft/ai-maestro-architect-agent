@@ -36,14 +36,12 @@ Use this operation when:
 ### Step 1: Generate Design UUID
 
 Generate a unique identifier for the design document using the UUID generation script.
+The UUID follows the format: `PREFIX-TYPE-YYYYMMDD-HEX8` (e.g. `PROJ-DESIGN-20260130-7f3a2b4c`; prefix from patterns.md, default PROJ) — the validator rejects anything else.
 
 ```bash
 python scripts/amaa_design_uuid.py --type design
 ```
 
-The UUID follows the format: `design-<feature-name>-<YYYYMMDD>-<unique-id>`
-
-Example: `design-auth-20260130-abc123`
 
 ### Step 2: Create Design Document from Template
 
@@ -59,7 +57,7 @@ Update the frontmatter section with required fields:
 
 ```yaml
 ---
-uuid: design-auth-20260130-abc123
+uuid: PROJ-DESIGN-20260130-7f3a2b4c
 title: "Feature Name Design"
 status: draft
 created: 2026-01-30
@@ -78,7 +76,7 @@ The initial state must always be DRAFT. This is set in the frontmatter `status` 
 Add the new design to the design index file:
 
 ```bash
-python scripts/amaa_design_uuid.py --file docs/design/specs/design-auth-20260130-abc123.md --type SPEC
+python scripts/amaa_design_uuid.py --file docs/design/specs/PROJ-DESIGN-20260130-7f3a2b4c.md --type SPEC
 ```
 
 This updates `design/requirements/index.json` with the new entry.
@@ -122,21 +120,21 @@ Copy this checklist and track your progress:
 ```bash
 # Step 1: Generate UUID
 python scripts/amaa_design_uuid.py --type design
-# Output: design-20260130-7f3a2b4c
+# (actually: PREFIX-TYPE-DATE-8HEX on one line, e.g. PROJ-DESIGN-20261007-38667f0e — default prefix PROJ from uuid.py, patterns.md-overridable)
 
 # Step 2: Create document
-cp templates/design-template.md docs_dev/design/design-auth-system-20260130-7f3a2b4c.md
+cp templates/design-template.md docs_dev/design/PROJ-DESIGN-20260130-7f3a2b4c.md
 
 # Step 3: Register in index
-python scripts/amaa_design_uuid.py --file docs/design/specs/design-auth-system-20260130-7f3a2b4c.md --type SPEC
-# ADDED: docs/design/specs/design-auth-system-20260130-7f3a2b4c.md -> design-20260130-7f3a2b
+python scripts/amaa_design_uuid.py --file docs/design/specs/PROJ-DESIGN-20260130-7f3a2b4c.md --type SPEC
+# ADDED: docs/design/specs/PROJ-DESIGN-20260130-7f3a2b4c.md -> PROJ-DESIGN-20260130-7f3a2b4c
 ```
 
 ### Example: Frontmatter for New Design
 
 ```yaml
 ---
-uuid: design-auth-system-20260130-7f3a2b4c
+uuid: PROJ-DESIGN-20260130-7f3a2b4c
 title: "User Authentication System Design"
 status: draft
 created: 2026-01-30
