@@ -375,6 +375,11 @@ never matched `.md`-suffixed filenames — invisible to eight rounds of
 grep-based checking, obvious on the first run. Also state the CWD assumption
 (these scripts default `--project-root` to `Path.cwd()`).
 
+Known deferred (2026-10 review chain, 13 rounds — do not reopen without need):
+the legacy-scheme teaching in design-management troubleshooting.md and
+uuid-specification.md lacks the "legacy" framing op-generate-guuid.md carries;
+per-doc CWD lines exist only where files were rewritten.
+
 ---
 ## 10. HANDOFF PROTOCOL
 ### When Task is Complete
