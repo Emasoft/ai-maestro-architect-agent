@@ -28,6 +28,7 @@ Use this operation when:
 ## Prerequisites
 
 - Python 3.8+ installed
+- Run from the project root (the scripts default `--project-root` to the current directory)
 - Access to the UUID generation script at `scripts/amaa_design_uuid.py`
 - Understanding of the UUID format requirements
 
