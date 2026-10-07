@@ -375,10 +375,20 @@ never matched `.md`-suffixed filenames — invisible to eight rounds of
 grep-based checking, obvious on the first run. Also state the CWD assumption
 (these scripts default `--project-root` to `Path.cwd()`).
 
-Known deferred (2026-10 review chain, 13 rounds — do not reopen without need):
-the legacy-scheme teaching in design-management troubleshooting.md and
-uuid-specification.md lacks the "legacy" framing op-generate-guuid.md carries;
-per-doc CWD lines exist only where files were rewritten.
+Known deferred from the 2026-10 review chain (13 rounds) — fix when next
+editing these files:
+1. The legacy-scheme teaching in design-management troubleshooting.md and
+   uuid-specification.md lacks the "legacy" framing op-generate-guuid.md carries.
+2. The doc-sweep regexes only covered `a-f` hex tails and lowercase output
+   text; uppercase prose and `g-z` hex tails were invisible to both the sweep
+   and the validator-regex agreement.
+3. Per-doc CWD prerequisite lines exist in the two files rewritten by the
+   chain (op-create-design-document.md, op-generate-design-uuid.md); the rest
+   of the reference files were not audited for them.
+4. Fresh-install nit: op-create-design-document.md:130 `cp`s a template into
+   `docs/design/specs/`, which does not exist on a fresh install — the command
+   needs `mkdir -p docs/design/specs` first. Left to the Prerequisites'
+   business rather than patched.
 
 ---
 ## 10. HANDOFF PROTOCOL
