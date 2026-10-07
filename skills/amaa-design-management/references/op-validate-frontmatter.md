@@ -166,7 +166,7 @@ python scripts/amaa_design_validate.py --all --type pdr --verbose
 ### Example 3: JSON Output for CI/CD
 
 ```bash
-python scripts/amaa_design_validate.py --all --output json
+python scripts/amaa_design_validate.py --all --format json
 # Real output shape: {"total": 5, "passed": 4, "failed": 1, "errors": [{"file": "...", "error": "..."}]} — no "warnings" key, error entries carry a single "error" string
 
 

@@ -43,24 +43,24 @@ PREFIX-TYPE-YYYYMMDD-HEX8
 
 Components:
 - **PREFIX**: Project prefix from patterns.md (`uuid_prefix:`, default PROJ)
-- **TYPE**: Document type (DESIGN, SPEC, PLAN, ADR)
+- **TYPE**: Document type (SPEC, PLAN, ADR — the script's argparse choices; "design" is not a type the generator accepts)
 - **YYYYMMDD**: Creation date
 - **HEX8**: 8 hex chars from UUID v4 (`uuid4().hex[:8]`)
 
-Example: `PROJ-DESIGN-20260130-7f3a2b4c`
+Example: `PROJ-SPEC-20260130-7f3a2b4c`
 
 ### Step 2: Generate UUID Using Script
 
 Use the generation script to create a unique identifier:
 
 ```bash
-python scripts/amaa_design_uuid.py --type design
+python scripts/amaa_design_uuid.py --type spec
 ```
 
 For a specific feature name:
 
 ```bash
-python scripts/amaa_design_uuid.py --type design --prefix DESIGN   # --prefix overrides the patterns.md prefix (uppercased)
+python scripts/amaa_design_uuid.py --type spec --prefix DESIGN   # --prefix overrides the patterns.md prefix (uppercased)
 ```
 
 
@@ -93,16 +93,19 @@ Copy this checklist and track your progress:
 ## Examples
 
 ```bash
-python scripts/amaa_design_uuid.py --type design
-# (prints just the generated UUID - its design- prefix comes from patterns.md config)
-```
 
+
+### Example: UUID in Document Frontmatter
+
+  ]
+}
+```
 
 ### Example: UUID in Document Frontmatter
 
 ```yaml
 ---
-uuid: PROJ-DESIGN-20260130-7f3a2b4c
+uuid: PROJ-SPEC-20260130-7f3a2b4c
 title: "Payment Gateway Integration Design"
 status: draft
 created: 2026-01-30
@@ -116,23 +119,28 @@ updated: 2026-01-30
 {
   "designs": [
     {
-"uuid": "PROJ-DESIGN-20260130-7f3a2b4c",
+      "uuid": "PROJ-SPEC-20260130-7f3a2b4c",
       "title": "Payment Gateway Integration Design",
       "status": "draft",
       "created": "2026-01-30",
-"path": "docs_dev/design/PROJ-DESIGN-20260130-7f3a2b4c.md"
+      "path": "docs_dev/design/PROJ-SPEC-20260130-7f3a2b4c.md"
     }
   ]
 }
 ```
+### Example: Generate a SPEC UUID
 
+```bash
+python scripts/amaa_design_uuid.py --type spec
+# (prints one line: PROJ-SPEC-20260130-7f3a2b4c)
+```
 ## UUID Format Rules
 
 | Rule | Description | Valid Example | Invalid Example |
 |------|-------------|---------------|-----------------|
 | Date format | YYYYMMDD | `20260130` | `2026-01-30`, `01302026` |
 | Hex suffix | Exactly 8 hex chars | `7f3a2b4c` | `abc` (too short), `abcdefghij` (too long), `xyz` (non-hex) |
-| No spaces | Entire UUID has no spaces | `PROJ-DESIGN-20260130-7f3a2b4c` | `PROJ DESIGN 20260130 7f3a2b4c` |
+| No spaces | Entire UUID has no spaces | `PROJ-SPEC-20260130-7f3a2b4c` | `PROJ SPEC 20260130 7f3a2b4c`
 
 ## Error Handling
 
