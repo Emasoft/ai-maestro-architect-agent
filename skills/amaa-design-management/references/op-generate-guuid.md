@@ -93,7 +93,7 @@ Before using the UUID, verify it doesn't already exist:
 python scripts/amaa_design_search.py --uuid GUUID-20260130-0001
 ```
 
-If found, increment the sequence number.
+If found, regenerate (the uuid8 segment is random, so regenerating resolves a collision) or use the next sequence number in the legacy manual flow.
 
 ### Step 5: Apply UUID to Document
 
@@ -126,7 +126,7 @@ Copy this checklist and track your progress:
 - [ ] Determine if automated or manual generation needed
 - [ ] Get today's date in YYYYMMDD format
 - [ ] Check existing UUIDs for today to find next sequence
-- [ ] Generate UUID in GUUID-YYYYMMDD-NNNN format
+- [ ] Generate UUID in GUUID-YYYYMMDD-NNNN format (legacy manual flow only)
 - [ ] Verify UUID is unique (search existing documents)
 - [ ] Apply UUID to document frontmatter
 - [ ] Validate document passes UUID format check
@@ -153,7 +153,7 @@ python scripts/amaa_design_search.py --uuid-prefix "GUUID-20260130" --output tab
 
 # Next version of an existing base UUID
 python scripts/amaa_design_uuid.py --version PROJ-DESIGN-20260130-7f3a2b
-# (prints PROJ-DESIGN-20260130-7f3a2b_v0002 — versioned suffix, not a new sequence)
+# (prints PROJ-DESIGN-20260130-7f3a2b_v0001 when no prior version exists; _vNNNN = highest existing + 1)
 ```
 
 ### Example 3: Manual Generation (the legacy GUUID-YYYYMMDD-NNNN scheme, by hand)
