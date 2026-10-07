@@ -167,7 +167,7 @@ echo $DATE
 
 # Step 2: Find next sequence
 # Take the HIGHEST existing NNNN for today and add 1 — a count breaks when a sequence number has a gap
-ls docs/design/*/GUUID-${DATE}-* 2>/dev/null | grep -oE "[0-9]{4}$" | sort -n | tail -1
+ls docs/design/*/GUUID-${DATE}-* 2>/dev/null | sed -E "s/\.md$//" | grep -oE "[0-9]{4}$" | sort -n | tail -1
 # Output: 0003 (highest existing; if nothing prints, today has no documents → use 0001)
 
 # Step 3: Format sequence
