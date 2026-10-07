@@ -121,32 +121,20 @@ Copy this checklist and track your progress:
 ```bash
 # Step 1: Begin implementation
 python scripts/amaa_design_lifecycle.py status --uuid design-auth-20260130-abc123 --status implemented
-# Output: State transitioned: APPROVED -> IMPLEMENTED
+# Status: approved -> implemented
 
 # Step 2: Check progress (weekly)
 python scripts/amaa_design_search.py --uuid design-auth-20260130-abc123 --output content
-# Output:
-# Implementation Progress: design-auth-20260130-abc123
-# Tasks: 3/4 complete (75%)
-# - [x] auth-service module
-# - [x] user-store module
-# - [x] token-manager module
-# - [ ] Integration testing (IN PROGRESS)
-# Blocked: 0
-# Overdue: 0
-
+# search --output content prints the document itself — read its task checkboxes to compute progress
 # Step 3: Record a deviation
 # Record the deviation as a dated note under `## Deviations` in the design doc
   --reason "Added rate limiting to auth endpoints" \
   --section "API Specifications"
-# Output: Deviation recorded in design history
 
 # Step 4: Update traceability
 # Update the doc's `related_issues:` frontmatter list with the implementation issue
   --requirement "REQ-AUTH-001" \
   --artifact "src/auth/service.py:authenticate()"
-# Output: Traceability updated: REQ-AUTH-001 -> src/auth/service.py:authenticate()
-```
 
 ### Example: Deviation Record Format
 

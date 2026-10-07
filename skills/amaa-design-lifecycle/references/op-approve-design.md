@@ -121,28 +121,18 @@ python scripts/amaa_design_search.py --uuid design-auth-20260130-abc123 --output
 
 # Step 2: List approvals
 # List approvals by reading the doc's `## Approval log` section
-# Output:
-# Approvals:
-# - SecurityLead: APPROVED (2026-02-04)
-# - BackendLead: APPROVED (2026-02-05)
 
 # Step 3: Transition to APPROVED
 python scripts/amaa_design_lifecycle.py status --uuid design-auth-20260130-abc123 --status approved
-# Output: State transitioned: REVIEW -> APPROVED
+# Status: review -> approved
 
 # Step 4: Create implementation tasks
-# Create implementation tasks per the handoff workflow
-# Output:
-# Created 4 implementation tasks:
-# - Task 1: Implement auth-service module
-# - Task 2: Implement user-store module
-# - Task 3: Implement token-manager module
 # - Task 4: Integration testing
 
 # Step 5: Link to GitHub Issues
 # Link GitHub issues in `related_issues:`
   --issues "156,157,158,159"
-# Output: Linked design to GitHub Issues #156, #157, #158, #159
+# record the issue numbers in the doc's related_issues: frontmatter
 ```
 
 ### Example: Approval Record in Design Document

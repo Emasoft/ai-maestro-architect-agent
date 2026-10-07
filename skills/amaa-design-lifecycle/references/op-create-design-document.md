@@ -129,7 +129,7 @@ cp templates/design-template.md docs_dev/design/design-auth-system-20260130-7f3a
 
 # Step 3: Register in index
 python scripts/amaa_design_uuid.py --file docs/design/specs/design-auth-system-20260130-7f3a2b.md --type SPEC
-# Output: Registered design-auth-system-20260130-7f3a2b in design index
+# ADDED: docs/design/specs/design-auth-system-20260130-7f3a2b.md -> design-20260130-7f3a2b
 ```
 
 ### Example: Frontmatter for New Design

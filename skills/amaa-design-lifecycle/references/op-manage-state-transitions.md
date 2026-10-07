@@ -209,23 +209,22 @@ Copy this checklist and track your progress:
 ```bash
 # Create new design - starts in DRAFT
 python scripts/amaa_design_lifecycle.py history --uuid design-api-20260130-abc123
-# history shows the transition log — its latest entry is the current state (DRAFT)
+# history lists each version's status — the current state is the doc's status: field
 
 # Complete draft, submit for review
 python scripts/amaa_design_lifecycle.py status --uuid design-api-20260130-abc123 --status review
-# Output: State transitioned: DRAFT -> REVIEW
 
 # After review approval
 python scripts/amaa_design_lifecycle.py status --uuid design-api-20260130-abc123 --status approved
-# Output: State transitioned: REVIEW -> APPROVED
+# UPDATED: <doc path> — then: Status: review -> approved
 
 # Begin implementation
 python scripts/amaa_design_lifecycle.py status --uuid design-api-20260130-abc123 --status implemented
-# Output: State transitioned: APPROVED -> IMPLEMENTED
+# UPDATED: <doc path> — then: Status: approved -> implemented
 
 # Archive for history (archive subcommand, not the status subcommand)
 python scripts/amaa_design_lifecycle.py archive --uuid design-api-20260130-abc123
-# Output: State transitioned: IMPLEMENTED -> ARCHIVED (terminal state)
+# UPDATED: <doc path> — then: Status: ARCHIVED: <archive path> (archive prints its own two-line format)
 ```
 
 ### Example: Revision After Review
@@ -233,15 +232,15 @@ python scripts/amaa_design_lifecycle.py archive --uuid design-api-20260130-abc12
 ```bash
 # Design is in REVIEW but needs major changes
 python scripts/amaa_design_lifecycle.py history --uuid design-api-20260130-abc123
-# history shows the transition log — its latest entry is the current state (REVIEW)
+# history lists each version's status — the current state is the doc's status: field
 
 # Return to DRAFT for revision
 python scripts/amaa_design_lifecycle.py status --uuid design-api-20260130-abc123 --status draft
-# Output: State transitioned: REVIEW -> DRAFT (revision)
+# Status: review -> draft
 
 # Make changes, then resubmit
 python scripts/amaa_design_lifecycle.py status --uuid design-api-20260130-abc123 --status review
-# Output: State transitioned: DRAFT -> REVIEW
+# Status: draft -> review
 ```
 
 ### Example: Mid-dev Redesign (the redesign loop)
@@ -249,11 +248,11 @@ python scripts/amaa_design_lifecycle.py status --uuid design-api-20260130-abc123
 ```bash
 # Design is IMPLEMENTED; a MEMBER surfaced a design flaw via ORCH
 python scripts/amaa_design_lifecycle.py history --uuid design-api-20260130-abc123
-# The history log shows IMPLEMENTED as the latest recorded state
+# history lists each version's status — the current state is the doc's status: field
 
 # Pull the design back to REVIEW to redesign
 python scripts/amaa_design_lifecycle.py status --uuid design-api-20260130-abc123 --status review
-# Output: State transitioned: IMPLEMENTED -> REVIEW (redesign loop)
+# Status: implemented -> review
 
 # Revise the design, re-approve, resume implementation
 python scripts/amaa_design_lifecycle.py status --uuid design-api-20260130-abc123 --status approved
@@ -265,9 +264,9 @@ python scripts/amaa_design_lifecycle.py status --uuid design-api-20260130-abc123
 ```bash
 # Attempt invalid transition: DRAFT -> APPROVED (skipping REVIEW)
 python scripts/amaa_design_lifecycle.py status --uuid design-api-20260130-abc123 --status approved
-# Output: ERROR: Invalid state transition
-# Cannot transition from DRAFT to APPROVED
-# Valid transitions from DRAFT: REVIEW
+# (stderr) ERROR: Invalid transition: draft -> approved
+# (stderr) Allowed from 'draft': review
+# (stderr) Use --force to override
 ```
 
 ## State Transition Matrix

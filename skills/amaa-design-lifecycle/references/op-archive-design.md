@@ -101,20 +101,13 @@ Copy this checklist and track your progress:
 ```bash
 # Step 1: Verify completion
 # Verify completion against the checklist below
-# Output:
-# Completion Verification: design-auth-20260130-abc123
-# Requirements: 4/4 implemented (100%)
-# Tasks: 4/4 complete (100%)
-# Deviations: 2 documented and approved
-# Status: READY FOR ARCHIVAL
-
 # Step 2: Create completion report
 # Write the completion report per the template below
-# Output: Completion report saved to docs_dev/design/completed/design-auth-20260130-abc123-report.md
+# write the report yourself; it lives wherever the template directs — no tool prints a path
 
 # Step 3: Archive (the archive subcommand — only reachable from IMPLEMENTED/DEPRECATED/SUPERSEDED)
 python scripts/amaa_design_lifecycle.py archive --uuid design-auth-20260130-abc123 --reason "Implementation complete"
-# Output: State transitioned: IMPLEMENTED -> ARCHIVED (terminal state)
+# ARCHIVED: <archive path> — then Status: implemented -> archived
 # Design archived to docs_dev/design/completed/design-auth-20260130-abc123.md
 ```
 

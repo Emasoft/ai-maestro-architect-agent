@@ -151,78 +151,24 @@ Copy this checklist and track your progress:
 
 ```bash
 python scripts/amaa_design_validate.py design/pdr/GUUID-20260130-0001-auth-design.md
+# Output (real): Validated 1 document(s): 1 passed, 0 failed.  (--verbose adds per-check detail)
 
-# Output:
-# Validating: design/pdr/GUUID-20260130-0001-auth-design.md
-# [PASS] Frontmatter present
-# [PASS] Required field: uuid (GUUID-20260130-0001)
-# [PASS] Required field: title (User Authentication Design)
-# [PASS] Required field: status (draft)
-# [PASS] Required field: created (2026-01-30)
-# [PASS] Required field: updated (2026-01-30)
-# [PASS] UUID format valid
-# [PASS] Date formats valid
-#
-# Validation passed: 0 errors, 0 warnings
 ```
 
 ### Example 2: Validate All with Type Filter
 
 ```bash
 python scripts/amaa_design_validate.py --all --type pdr --verbose
+# Output (real): per-file [PASS]/[ERROR] lines then "Validated 5 document(s): 4 passed, 1 failed." — shape illustrative above
 
-# Output:
-# Scanning: design/pdr/
-# Found: 5 documents
-#
-# [1/5] GUUID-20260128-0001-user-auth.md
-#   [PASS] All checks passed
-#
-# [2/5] GUUID-20260129-0002-payment.md
-#   [PASS] All checks passed
-#
-# [3/5] GUUID-20260130-0003-shipping.md
-#   [ERROR] Missing required field: status
-#   [WARNING] Empty description
-#
-# [4/5] GUUID-20260130-0004-notifications.md
-#   [PASS] All checks passed
-#
-# [5/5] GUUID-20260130-0005-reporting.md
-#   [PASS] All checks passed
-#
-# Summary: 5 files validated, 4 passed, 1 failed
-# Errors: 1, Warnings: 1
 ```
 
 ### Example 3: JSON Output for CI/CD
 
 ```bash
 python scripts/amaa_design_validate.py --all --format json
+# Real output shape: {"total": 5, "passed": 4, "failed": 1, "errors": [{"file": "...", "error": "..."}]} — no "warnings" key, error entries carry a single "error" string
 
-# Output:
-# {
-#   "total": 5,
-#   "passed": 4,
-#   "failed": 1,
-#   "errors": [
-#     {
-#       "file": "design/pdr/GUUID-20260130-0003-shipping.md",
-#       "line": 3,
-#       "level": "ERROR",
-#       "message": "Missing required field: status"
-#     }
-#   ],
-#   "warnings": [
-#     {
-#       "file": "design/pdr/GUUID-20260130-0003-shipping.md",
-#       "line": 7,
-#       "level": "WARNING",
-#       "message": "Empty description"
-#     }
-#   ]
-# }
-```
 
 ### Example 4: Common Validation Errors and Fixes
 

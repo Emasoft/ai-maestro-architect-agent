@@ -114,22 +114,22 @@ Copy this checklist and track your progress:
 ```bash
 # Step 1: Validate completeness
 # Validate completeness against the checklist below
-# Output: Completeness check passed. 8/8 required sections complete.
+# (no command — check against the checklist; no output line exists)
 
 # Step 2: Transition to REVIEW
 python scripts/amaa_design_lifecycle.py status --uuid design-auth-20260130-abc123 --status review
-# Output: State transitioned: DRAFT -> REVIEW
+# Status: draft -> review
 
 # Step 3: Create review request
 # Post the review request via amaa_send_message.py using the template below
   --scope "Full architecture review" \
   --deadline "2026-02-07"
-# Output: Review request created. Deadline: 2026-02-07
+# (the review request is the message you send — no tool output)
 
 # Step 4: Assign reviewers
 # Assign reviewers per the fleet edge table
   --reviewers "SecurityLead,BackendLead"
-# Output: Assigned 2 reviewers to design
+# (no command — record the assignment in the review request)
 ```
 
 ### Example: Review Request Format

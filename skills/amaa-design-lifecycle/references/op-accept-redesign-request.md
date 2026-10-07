@@ -50,7 +50,7 @@ answer in one message.
 
 ```bash
 python scripts/amaa_design_lifecycle.py status --uuid <UUID> --status review
-# Output: State transitioned: IMPLEMENTED -> REVIEW (redesign loop)
+# Status: implemented -> review
 ```
 
 Record in the design body WHY it re-entered REVIEW (which assumption was wrong)
