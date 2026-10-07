@@ -91,6 +91,7 @@ Before using the UUID, verify it doesn't already exist:
 
 ```bash
 python scripts/amaa_design_search.py --uuid GUUID-20260130-0001
+python scripts/amaa_design_search.py --uuid PROJ-DESIGN-20260130-7f3a2b   # script-flow UUID, same command shape
 ```
 
 If found, regenerate (the uuid8 segment is random, so regenerating resolves a collision) or use the next sequence number in the legacy manual flow.
@@ -125,7 +126,7 @@ Copy this checklist and track your progress:
 
 - [ ] Determine if automated or manual generation needed
 - [ ] Get today's date in YYYYMMDD format
-- [ ] Check existing UUIDs for today to find next sequence
+- [ ] Check existing UUIDs for today to find next sequence (legacy manual flow only)
 - [ ] Generate UUID in GUUID-YYYYMMDD-NNNN format (legacy manual flow only)
 - [ ] Verify UUID is unique (search existing documents)
 - [ ] Apply UUID to document frontmatter
@@ -165,8 +166,9 @@ echo $DATE
 # Output: 20260130
 
 # Step 2: Find next sequence
-ls docs/design/*/GUUID-${DATE}* 2>/dev/null | wc -l
-# Output: 2 (so next is 0003)
+# Take the HIGHEST existing NNNN for today and add 1 — a count breaks when a sequence number has a gap
+ls docs/design/*/GUUID-${DATE}-* 2>/dev/null | grep -oE "[0-9]{4}$" | sort -n | tail -1
+# Output: 0003 (highest existing; if nothing prints, today has no documents → use 0001)
 
 # Step 3: Format sequence
 SEQ=$(printf "%04d" 3)
