@@ -47,7 +47,7 @@ Components:
 - **YYYYMMDD**: Creation date in ISO format
 - **unique-id**: 6-character alphanumeric unique identifier
 
-Example: `design-user-authentication-20260130-7f3a2b`
+Example: `design-user-authentication-20260130-7f3a2b4c`
 
 ### Step 2: Generate UUID Using Script
 
@@ -102,7 +102,7 @@ python scripts/amaa_design_uuid.py --type design
 
 ```yaml
 ---
-uuid: design-payment-gateway-20260130-def456
+uuid: PROJ-DESIGN-20260130-7f3a2b4c
 title: "Payment Gateway Integration Design"
 status: draft
 created: 2026-01-30
@@ -116,11 +116,11 @@ updated: 2026-01-30
 {
   "designs": [
     {
-      "uuid": "design-payment-gateway-20260130-def456",
+"uuid": "PROJ-DESIGN-20260130-7f3a2b4c",
       "title": "Payment Gateway Integration Design",
       "status": "draft",
       "created": "2026-01-30",
-      "path": "docs_dev/design/design-payment-gateway-20260130-def456.md"
+"path": "docs_dev/design/PROJ-DESIGN-20260130-7f3a2b4c.md"
     }
   ]
 }

@@ -53,7 +53,7 @@ GUUID-YYYYMMDD-NNNN
 **Full example:** `GUUID-20260130-0001`
 
 
-> NOTE: this GUUID-YYYYMMDD-NNNN scheme is the LEGACY format (still accepted by the validator). The script generator produces `PREFIX-TYPE-YYYYMMDD-8HEX` (e.g. `PROJ-DESIGN-20260130-7f3a2b`) — script users get that shape, not a sequence.
+> NOTE: this GUUID-YYYYMMDD-NNNN scheme is the LEGACY format (still accepted by the validator). The script generator produces `PREFIX-TYPE-YYYYMMDD-8HEX` (e.g. `PROJ-DESIGN-20260130-7f3a2b4c`) — script users get that shape, not a sequence.
 
 
 ### Step 2: Generate Using Script (Recommended)
@@ -63,7 +63,7 @@ Use the automated generation script:
 python scripts/amaa_design_uuid.py --type design
 ```
 
-(prints one line, e.g. `PROJ-DESIGN-20260130-7f3a2b`; the legacy sequential GUUID-YYYYMMDD-NNNN scheme below is manual-only)
+(prints one line, e.g. `PROJ-DESIGN-20260130-7f3a2b4c`; the legacy sequential GUUID-YYYYMMDD-NNNN scheme below is manual-only)
 
 ### Step 3: Manual Generation (Fallback)
 
@@ -91,7 +91,7 @@ Before using the UUID, verify it doesn't already exist:
 
 ```bash
 python scripts/amaa_design_search.py --uuid GUUID-20260130-0001
-python scripts/amaa_design_search.py --uuid PROJ-DESIGN-20260130-7f3a2b   # script-flow UUID, same command shape
+python scripts/amaa_design_search.py --uuid PROJ-DESIGN-20260130-7f3a2b4c   # script-flow UUID, same command shape
 ```
 
 If found, regenerate (the uuid8 segment is random, so regenerating resolves a collision) or use the next sequence number in the legacy manual flow.
@@ -140,7 +140,7 @@ Copy this checklist and track your progress:
 python scripts/amaa_design_search.py --uuid-prefix "GUUID-20260130"
 # Output: No documents found.
 
-# Generate (NOTE: the generator produces PREFIX-TYPE-YYYYMMDD-8HEX, e.g. PROJ-DESIGN-20260130-7f3a2b —
+# Generate (NOTE: the generator produces PREFIX-TYPE-YYYYMMDD-8HEX, e.g. PROJ-DESIGN-20260130-7f3a2b4c —
 # the legacy sequential GUUID-YYYYMMDD-NNNN scheme is generated only by hand, see Example 3)
 python scripts/amaa_design_uuid.py --type design
 ```
@@ -153,8 +153,8 @@ python scripts/amaa_design_search.py --uuid-prefix "GUUID-20260130" --output tab
 # Output: plain-column table (UUID/Type/Status/Title rows, then "Total: N documents")
 
 # Next version of an existing base UUID
-python scripts/amaa_design_uuid.py --version PROJ-DESIGN-20260130-7f3a2b
-# (prints PROJ-DESIGN-20260130-7f3a2b_v0001 when no prior version exists; _vNNNN = highest existing + 1)
+python scripts/amaa_design_uuid.py --version PROJ-DESIGN-20260130-7f3a2b4c
+# (prints PROJ-DESIGN-20260130-7f3a2b4c_v0001 when no prior version exists; _vNNNN = highest existing + 1)
 ```
 
 ### Example 3: Manual Generation (the legacy GUUID-YYYYMMDD-NNNN scheme, by hand)

@@ -122,21 +122,21 @@ Copy this checklist and track your progress:
 ```bash
 # Step 1: Generate UUID
 python scripts/amaa_design_uuid.py --type design
-# Output: design-20260130-7f3a2b
+# Output: design-20260130-7f3a2b4c
 
 # Step 2: Create document
-cp templates/design-template.md docs_dev/design/design-auth-system-20260130-7f3a2b.md
+cp templates/design-template.md docs_dev/design/design-auth-system-20260130-7f3a2b4c.md
 
 # Step 3: Register in index
-python scripts/amaa_design_uuid.py --file docs/design/specs/design-auth-system-20260130-7f3a2b.md --type SPEC
-# ADDED: docs/design/specs/design-auth-system-20260130-7f3a2b.md -> design-20260130-7f3a2b
+python scripts/amaa_design_uuid.py --file docs/design/specs/design-auth-system-20260130-7f3a2b4c.md --type SPEC
+# ADDED: docs/design/specs/design-auth-system-20260130-7f3a2b4c.md -> design-20260130-7f3a2b
 ```
 
 ### Example: Frontmatter for New Design
 
 ```yaml
 ---
-uuid: design-auth-system-20260130-7f3a2b
+uuid: design-auth-system-20260130-7f3a2b4c
 title: "User Authentication System Design"
 status: draft
 created: 2026-01-30
