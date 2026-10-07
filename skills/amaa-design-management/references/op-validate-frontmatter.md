@@ -151,7 +151,7 @@ Copy this checklist and track your progress:
 
 ```bash
 python scripts/amaa_design_validate.py design/pdr/GUUID-20260130-0001-auth-design.md
-# Output (real): Validated 1 document(s): 1 passed, 0 failed.  (--verbose adds per-check detail)
+# Output (real): Validated 1 document(s): 1 passed, 0 failed.  (--verbose appends "(1 document(s) passed validation)")
 
 ```
 
@@ -159,7 +159,7 @@ python scripts/amaa_design_validate.py design/pdr/GUUID-20260130-0001-auth-desig
 
 ```bash
 python scripts/amaa_design_validate.py --all --type pdr --verbose
-# Output (real): per-file [PASS]/[ERROR] lines then "Validated 5 document(s): 4 passed, 1 failed." — shape illustrative above
+# Output (real): "Validated 5 document(s): 4 passed, 1 failed." — [FAIL] lines follow for failures; --verbose adds "(4 document(s) passed validation)"
 
 ```
 

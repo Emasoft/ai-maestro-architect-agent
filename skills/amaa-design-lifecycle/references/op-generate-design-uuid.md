@@ -60,18 +60,11 @@ python scripts/amaa_design_uuid.py --type design
 For a specific feature name:
 
 ```bash
-python scripts/amaa_design_uuid.py --type design --name "user-authentication"
+python scripts/amaa_design_uuid.py --type design --prefix DESIGN   # --prefix overrides the patterns.md prefix (uppercased)
 ```
 
-### Step 3: Verify UUID Uniqueness
 
-The script automatically checks uniqueness against the design index:
-
-```bash
-python scripts/amaa_design_uuid.py --type design --verify
-```
-
-### Step 4: Manual UUID Generation (Fallback)
+### Step 3: Manual UUID Generation (Fallback)
 
 If the script is unavailable, generate manually:
 
@@ -96,29 +89,14 @@ Copy this checklist and track your progress:
 - [ ] Run UUID generation script
 - [ ] Verify UUID is unique in design index
 - [ ] Record UUID in design document frontmatter
-- [ ] Register UUID in design index
 
 ## Examples
 
-### Example: Generate Design UUID
-
 ```bash
-# Basic generation
 python scripts/amaa_design_uuid.py --type design
-# Output: design-20260130-abc123
-
-# With feature name
-python scripts/amaa_design_uuid.py --type design --name "payment-gateway"
-# Output: design-payment-gateway-20260130-def456
-
-# For a PDR document
-python scripts/amaa_design_uuid.py --type pdr --name "api-v2-migration"
-# Output: pdr-api-v2-migration-20260130-ghi789
-
-# Verify uniqueness
-python scripts/amaa_design_uuid.py --type design --name "payment-gateway" --verify
-# Output: UUID is unique. Ready to use.
+# (prints just the generated UUID - its design- prefix comes from patterns.md config)
 ```
+
 
 ### Example: UUID in Document Frontmatter
 

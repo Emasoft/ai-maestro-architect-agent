@@ -141,7 +141,7 @@ Copy this checklist and track your progress:
 ```bash
 # Check what exists today
 python scripts/amaa_design_search.py --uuid "GUUID-20260130"
-# Output: No documents found
+# Output: No documents found.
 
 # Generate new UUID
 python scripts/amaa_design_uuid.py
@@ -153,13 +153,7 @@ python scripts/amaa_design_uuid.py
 ```bash
 # Check what exists today
 python scripts/amaa_design_search.py --uuid "GUUID-20260130" --format table
-# Output:
-# +---------------------+----------------------+--------+
-# | UUID                | Title                | Status |
-# +---------------------+----------------------+--------+
-# | GUUID-20260130-0001 | Auth Design          | draft  |
-# | GUUID-20260130-0002 | API Spec             | draft  |
-# +---------------------+----------------------+--------+
+# Output: plain-column table (UUID/Type/Status/Title rows, then "Total: N documents")
 
 # Next available: GUUID-20260130-0003
 python scripts/amaa_design_uuid.py

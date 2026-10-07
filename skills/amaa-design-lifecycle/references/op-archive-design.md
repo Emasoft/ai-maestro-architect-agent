@@ -107,8 +107,8 @@ Copy this checklist and track your progress:
 
 # Step 3: Archive (the archive subcommand — only reachable from IMPLEMENTED/DEPRECATED/SUPERSEDED)
 python scripts/amaa_design_lifecycle.py archive --uuid design-auth-20260130-abc123 --reason "Implementation complete"
-# ARCHIVED: <archive path> — then Status: implemented -> archived
-# Design archived to docs_dev/design/completed/design-auth-20260130-abc123.md
+# ARCHIVED: docs_dev/design/completed/design-auth-20260130-abc123.md
+# (no further output — the path above IS the printed location)
 ```
 
 ### Example: Completion Report Format

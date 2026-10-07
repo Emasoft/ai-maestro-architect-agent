@@ -224,7 +224,7 @@ python scripts/amaa_design_lifecycle.py status --uuid design-api-20260130-abc123
 
 # Archive for history (archive subcommand, not the status subcommand)
 python scripts/amaa_design_lifecycle.py archive --uuid design-api-20260130-abc123
-# UPDATED: <doc path> — then: Status: ARCHIVED: <archive path> (archive prints its own two-line format)
+# ARCHIVED: <archive path>  (+ "Reason: ..." only when --reason passed)
 ```
 
 ### Example: Revision After Review
