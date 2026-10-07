@@ -71,7 +71,7 @@ python scripts/amaa_design_lifecycle.py archive --uuid <UUID> --reason "Implemen
 ```
 
 This:
-- Moves the document to `docs_dev/design/completed/`
+- Moves the document to `<design_root>/archive/` (design_root from patterns.md; default `docs/design`)
 - Updates the design index with archived status
 - Preserves all history and metadata
 
@@ -91,7 +91,7 @@ Copy this checklist and track your progress:
 - [ ] Run final verification: the completion checklist below
 - [ ] Generate completion report
 - [ ] Review completion report with stakeholders
-- [ ] Archive design document via the `archive` subcommand (moves to `completed/` and transitions to ARCHIVED)
+- [ ] Archive design document via the `archive` subcommand (moves to `<design_root>/archive/` and transitions to ARCHIVED)
 - [ ] Notify stakeholders of completion
 
 ## Examples
@@ -107,7 +107,7 @@ Copy this checklist and track your progress:
 
 # Step 3: Archive (the archive subcommand — only reachable from IMPLEMENTED/DEPRECATED/SUPERSEDED)
 python scripts/amaa_design_lifecycle.py archive --uuid design-auth-20260130-abc123 --reason "Implementation complete"
-# ARCHIVED: docs_dev/design/completed/design-auth-20260130-abc123.md
+# Reason: Implementation complete
 # (no further output — the path above IS the printed location)
 ```
 
@@ -166,7 +166,7 @@ Total Duration: 21 days
 | Verification failed | Outstanding requirements | Complete all requirements before archival |
 | Incomplete tasks | Tasks still in progress | Finish all implementation tasks |
 | Invalid state transition | Design not in IMPLEMENTED/DEPRECATED/SUPERSEDED state | Must reach IMPLEMENTED (or DEPRECATED/SUPERSEDED) before archiving |
-| Archive failed | Permission denied | Check write access to completed/ directory |
+| Archive failed | Permission denied | Check write access to the archive directory |
 | Report generation failed | Missing data | Ensure all tracking data is present |
 
 ## Related Operations

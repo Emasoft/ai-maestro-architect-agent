@@ -52,21 +52,18 @@ GUUID-YYYYMMDD-NNNN
 
 **Full example:** `GUUID-20260130-0001`
 
-### Step 2: Generate Using Script (Recommended)
 
+> NOTE: this GUUID-YYYYMMDD-NNNN scheme is the LEGACY format (still accepted by the validator). The script generator produces `PREFIX-TYPE-YYYYMMDD-8HEX` (e.g. `PROJ-DESIGN-20260130-7f3a2b`) — script users get that shape, not a sequence.
+
+
+### Step 2: Generate Using Script (Recommended)
 Use the automated generation script:
 
 ```bash
-python scripts/amaa_design_uuid.py
+python scripts/amaa_design_uuid.py --type design
 ```
 
-**Output:**
-```
-Generated UUID: GUUID-20260130-0001
-Date: 2026-01-30
-Sequence: 0001
-Unique: Yes (verified against existing documents)
-```
+(prints one line, e.g. `PROJ-DESIGN-20260130-7f3a2b`; the legacy sequential GUUID-YYYYMMDD-NNNN scheme below is manual-only)
 
 ### Step 3: Manual Generation (Fallback)
 
@@ -137,30 +134,29 @@ Copy this checklist and track your progress:
 ## Examples
 
 ### Example 1: Generate First UUID of the Day
-
 ```bash
 # Check what exists today
-python scripts/amaa_design_search.py --uuid "GUUID-20260130"
+python scripts/amaa_design_search.py --uuid-prefix "GUUID-20260130"
 # Output: No documents found.
 
-# Generate new UUID
-python scripts/amaa_design_uuid.py
-# Output: GUUID-20260130-0001
+# Generate (NOTE: the generator produces PREFIX-TYPE-YYYYMMDD-8HEX, e.g. PROJ-DESIGN-20260130-7f3a2b —
+# the legacy sequential GUUID-YYYYMMDD-NNNN scheme is generated only by hand, see Example 3)
+python scripts/amaa_design_uuid.py --type design
 ```
 
-### Example 2: Generate Subsequent UUID
+### Example 2: Generate a Versioned UUID
 
 ```bash
 # Check what exists today
-python scripts/amaa_design_search.py --uuid "GUUID-20260130" --format table
+python scripts/amaa_design_search.py --uuid-prefix "GUUID-20260130" --output table
 # Output: plain-column table (UUID/Type/Status/Title rows, then "Total: N documents")
 
-# Next available: GUUID-20260130-0003
-python scripts/amaa_design_uuid.py
-# Output: GUUID-20260130-0003
+# Next version of an existing base UUID
+python scripts/amaa_design_uuid.py --version PROJ-DESIGN-20260130-7f3a2b
+# (prints PROJ-DESIGN-20260130-7f3a2b_v0002 — versioned suffix, not a new sequence)
 ```
 
-### Example 3: Manual Generation
+### Example 3: Manual Generation (the legacy GUUID-YYYYMMDD-NNNN scheme, by hand)
 
 ```bash
 # Step 1: Get date
@@ -169,7 +165,7 @@ echo $DATE
 # Output: 20260130
 
 # Step 2: Find next sequence
-ls design/*/GUUID-${DATE}* 2>/dev/null | wc -l
+ls docs/design/*/GUUID-${DATE}* 2>/dev/null | wc -l
 # Output: 2 (so next is 0003)
 
 # Step 3: Format sequence
