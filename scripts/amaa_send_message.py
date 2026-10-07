@@ -144,14 +144,20 @@ def main() -> None:
         msg_type=args.msg_type,
     )
 
+    if "error" in result:
+        # WHY before the json print: with --json the old code printed the error
+        # payload and returned exit 0, so a caller chaining on the exit code
+        # treated a failed send as delivered. The exit code must not depend on
+        # the output format.
+        if args.json:
+            print(json.dumps(result, indent=2))
+        else:
+            print(f"ERROR: {result['error']}", file=sys.stderr)
+        sys.exit(1)
     if args.json:
         print(json.dumps(result, indent=2))
     else:
-        if "error" in result:
-            print(f"ERROR: {result['error']}", file=sys.stderr)
-            sys.exit(1)
-        else:
-            print("Message sent successfully")
+        print("Message sent successfully")
 
 
 if __name__ == "__main__":

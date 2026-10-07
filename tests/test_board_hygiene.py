@@ -18,7 +18,7 @@ The predicate is not "terminal column ⇒ wrong folder", which would be wrong:
                                           (complete -> publish -> published)
     complete   + release-via: none     -> TERMINAL, belongs in archived/
     completed / cancelled / superseded -> TERMINAL, always
-    refused                            -> LIVE column (bracket value), stays in tasks/; archiving it is a separate act (v4.0.0 ruling a)
+    refused                            -> LIVE column (bracket value), stays in proposals/; archiving it is a separate act (v4.0.0 ruling a)
 
 `complete` is a lifecycle column AND a release terminal depending on a field
 one line away, and conflating the two is how the stale card looked normal. The
@@ -37,8 +37,9 @@ ARCHIVED = REPO_ROOT / "design" / "archived"
 # edit that sets them.
 ALWAYS_TERMINAL = {"completed", "cancelled", "superseded"}
 
-# Live column under v4.0.0 (2026-09-24 ruling a): a refused card sits in tasks/
-# — archiving it is a separate act, never implied by setting the column.
+# Live column under v4.0.0 (2026-09-24 ruling a): a refused card stays in
+# design/proposals/ (not tasks/) — archiving it is a separate act, never implied
+# by setting the column.
 
 # Terminal only when the card's release branch ends there. `release-via` absent
 # defaults to `none`, so an unstated release branch makes these terminal — which
@@ -140,7 +141,9 @@ class TestThePredicateSeparatesTheTwoMeaningsOfComplete:
 
     def test_refused_is_a_live_column_under_v400(self):
         # v4.0.0 ruling (a): refused is a column, not a folder-only state —
-        # it does NOT leave the open zone merely by being set.
+        # it does NOT leave the open zone merely by being set (its home folder
+        # is design/proposals/ per the ratified rule; card_is_terminal is
+        # folder-agnostic either way).
         assert card_is_terminal("refused", "publish") is False
         assert card_is_terminal("refused", None) is False
 

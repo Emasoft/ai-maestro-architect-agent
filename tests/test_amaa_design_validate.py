@@ -25,7 +25,8 @@ import pytest
 SCRIPT_PATH = Path(__file__).parent.parent / "scripts" / "amaa_design_validate.py"
 
 # Valid statuses from the SKILL.md
-VALID_STATUSES = ["draft", "review", "approved", "implemented", "deprecated", "rejected"]
+# Mirrors scripts/amaa_design_validate.py (which mirrors the lifecycle machine).
+VALID_STATUSES = ["draft", "review", "approved", "implemented", "deprecated", "superseded", "archived"]
 
 # Valid types from the SKILL.md
 VALID_TYPES = ["pdr", "spec", "feature", "decision", "architecture", "template"]

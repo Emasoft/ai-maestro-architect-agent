@@ -33,6 +33,9 @@ POSTING_SCRIPTS = [
     "amaa_github_issue_create.py",
     "amaa_github_sync_status.py",
     "amaa_github_attach_document.py",
+    # amaa_design_handoff.py also runs `gh issue comment` — it was the one posting
+    # script that shipped without the byline (found in the 2026-10 whole-plugin review).
+    "amaa_design_handoff.py",
 ]
 
 

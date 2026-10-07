@@ -46,6 +46,8 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+from amaa_self_id import SELF_ID_LINE
+
 
 def detect_config() -> tuple[str, str, str]:
     """Detect design configuration from patterns.md or auto-detect.
@@ -201,8 +203,13 @@ def attach_to_issue(file_path: Path, issue: str, mode: str, dry_run: bool) -> No
         print(f"ERROR: Cannot read export file: {e}", file=sys.stderr)
         sys.exit(1)
 
-    # Create comment body
-    comment = f"""## Specification Attached
+    # Create comment body — the G1 byline MUST be the first line: every agent
+    # shares the owner's gh identity, and this script posts under it just like
+    # its siblings (amaa_github_attach_document/issue_create), which carry the
+    # byline. Its absence made a handoff comment indistinguishable from a human's.
+    comment = f"""{SELF_ID_LINE}
+
+## Specification Attached
 
 **UUID**: `{uuid}`
 **Title**: {title}

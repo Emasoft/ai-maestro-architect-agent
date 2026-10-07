@@ -178,12 +178,17 @@ def extract_issue_data(frontmatter: dict, body: str, doc_path: Path) -> dict:
     if doc_type:
         labels.append(f"design:{doc_type.lower()}")
 
+    # WHY: mirrors amaa_design_lifecycle.VALID_STATUSES — "implementing"/"completed"
+    # are phantom states no script can set (TRDD-QW4ISL8Z); a doc created in a real
+    # state outside the old map silently got no status label at all.
     status_label_map = {
         "draft": "status:draft",
         "review": "status:review",
         "approved": "status:approved",
-        "implementing": "status:implementing",
-        "completed": "status:completed",
+        "implemented": "status:implemented",
+        "deprecated": "status:deprecated",
+        "superseded": "status:superseded",
+        "archived": "status:archived",
     }
     if status in status_label_map:
         labels.append(status_label_map[status])

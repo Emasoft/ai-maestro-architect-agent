@@ -40,7 +40,7 @@ Use this operation when:
 When implementation begins, transition the design state:
 
 ```bash
-python scripts/amaa_design_lifecycle.py --uuid <UUID> --transition IMPLEMENTED
+python scripts/amaa_design_lifecycle.py --uuid <UUID> --status implemented
 ```
 
 ### Step 2: Monitor Implementation Progress
@@ -48,7 +48,8 @@ python scripts/amaa_design_lifecycle.py --uuid <UUID> --transition IMPLEMENTED
 Track the status of implementation tasks:
 
 ```bash
-python scripts/amaa_design_lifecycle.py --uuid <UUID> --action check-progress
+# Track progress by reading the doc's frontmatter + linked issue state:
+python scripts/amaa_design_search.py --uuid <UUID> --output content
 ```
 
 This shows:
@@ -66,7 +67,7 @@ If implementation reveals necessary changes to the design:
 3. Record the deviation
 
 ```bash
-python scripts/amaa_design_lifecycle.py --uuid <UUID> --action record-deviation \
+# Record the deviation as a dated note under `## Deviations` in the design doc
   --reason "API endpoint structure changed for performance" \
   --section "API Specifications"
 ```
@@ -76,7 +77,7 @@ python scripts/amaa_design_lifecycle.py --uuid <UUID> --action record-deviation 
 Link requirements to implementation artifacts:
 
 ```bash
-python scripts/amaa_design_lifecycle.py --uuid <UUID> --action update-traceability \
+# Update the doc's `related_issues:` frontmatter list with the implementation issue
   --requirement "REQ-AUTH-001" \
   --artifact "src/auth/service.py"
 ```
@@ -86,7 +87,7 @@ python scripts/amaa_design_lifecycle.py --uuid <UUID> --action update-traceabili
 When implementation deviates from the design, document it:
 
 ```bash
-python scripts/amaa_design_lifecycle.py --uuid <UUID> --action document-deviation \
+# Document the deviation under `## Deviations` in the design doc
   --description "Changed token expiry from 1 hour to 30 minutes" \
   --reason "Security requirement update from security team" \
   --impact "Minor - configuration change only"
@@ -97,7 +98,7 @@ python scripts/amaa_design_lifecycle.py --uuid <UUID> --action document-deviatio
 Create a status report for stakeholders:
 
 ```bash
-python scripts/amaa_design_lifecycle.py --uuid <UUID> --action generate-report
+# Generate the report into reports/ per the reporting rules
 ```
 
 ## Checklist
@@ -119,11 +120,11 @@ Copy this checklist and track your progress:
 
 ```bash
 # Step 1: Begin implementation
-python scripts/amaa_design_lifecycle.py --uuid design-auth-20260130-abc123 --transition IMPLEMENTED
+python scripts/amaa_design_lifecycle.py --uuid design-auth-20260130-abc123 --status implemented
 # Output: State transitioned: APPROVED -> IMPLEMENTED
 
 # Step 2: Check progress (weekly)
-python scripts/amaa_design_lifecycle.py --uuid design-auth-20260130-abc123 --action check-progress
+python scripts/amaa_design_search.py --uuid design-auth-20260130-abc123 --output content
 # Output:
 # Implementation Progress: design-auth-20260130-abc123
 # Tasks: 3/4 complete (75%)
@@ -135,13 +136,13 @@ python scripts/amaa_design_lifecycle.py --uuid design-auth-20260130-abc123 --act
 # Overdue: 0
 
 # Step 3: Record a deviation
-python scripts/amaa_design_lifecycle.py --uuid design-auth-20260130-abc123 --action record-deviation \
+# Record the deviation as a dated note under `## Deviations` in the design doc
   --reason "Added rate limiting to auth endpoints" \
   --section "API Specifications"
 # Output: Deviation recorded in design history
 
 # Step 4: Update traceability
-python scripts/amaa_design_lifecycle.py --uuid design-auth-20260130-abc123 --action update-traceability \
+# Update the doc's `related_issues:` frontmatter list with the implementation issue
   --requirement "REQ-AUTH-001" \
   --artifact "src/auth/service.py:authenticate()"
 # Output: Traceability updated: REQ-AUTH-001 -> src/auth/service.py:authenticate()

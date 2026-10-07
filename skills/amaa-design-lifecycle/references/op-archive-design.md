@@ -39,7 +39,7 @@ Use this operation when:
 Check that every requirement in the design has been implemented:
 
 ```bash
-python scripts/amaa_design_lifecycle.py --uuid <UUID> --action verify-completion
+# Verify completion against the checklist below
 ```
 
 This checks:
@@ -52,7 +52,7 @@ This checks:
 Generate a final report documenting the implementation:
 
 ```bash
-python scripts/amaa_design_lifecycle.py --uuid <UUID> --action create-completion-report
+# Write the completion report per the template below
 ```
 
 The report includes:
@@ -63,7 +63,7 @@ The report includes:
 
 ### Step 3: Archive to Historical Folder
 
-The `archive` subcommand is the only way to reach ARCHIVED — never `--transition`.
+The `archive` subcommand is the only way to reach ARCHIVED — never the `status` subcommand.
 It transitions the state and moves the document in one step:
 
 ```bash
@@ -88,7 +88,7 @@ Copy this checklist and track your progress:
 
 - [ ] Verify all requirements are implemented
 - [ ] Confirm all tasks are complete
-- [ ] Run final verification: `--action verify-completion`
+- [ ] Run final verification: the completion checklist below
 - [ ] Generate completion report
 - [ ] Review completion report with stakeholders
 - [ ] Archive design document via the `archive` subcommand (moves to `completed/` and transitions to ARCHIVED)
@@ -100,7 +100,7 @@ Copy this checklist and track your progress:
 
 ```bash
 # Step 1: Verify completion
-python scripts/amaa_design_lifecycle.py --uuid design-auth-20260130-abc123 --action verify-completion
+# Verify completion against the checklist below
 # Output:
 # Completion Verification: design-auth-20260130-abc123
 # Requirements: 4/4 implemented (100%)
@@ -109,7 +109,7 @@ python scripts/amaa_design_lifecycle.py --uuid design-auth-20260130-abc123 --act
 # Status: READY FOR ARCHIVAL
 
 # Step 2: Create completion report
-python scripts/amaa_design_lifecycle.py --uuid design-auth-20260130-abc123 --action create-completion-report
+# Write the completion report per the template below
 # Output: Completion report saved to docs_dev/design/completed/design-auth-20260130-abc123-report.md
 
 # Step 3: Archive (the archive subcommand — only reachable from IMPLEMENTED/DEPRECATED/SUPERSEDED)

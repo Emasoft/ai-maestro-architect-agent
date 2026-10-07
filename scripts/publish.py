@@ -1208,6 +1208,19 @@ def check_version_consistency(plugin_root: Path) -> tuple[bool, str]:
         except Exception:  # noqa: BLE001, S110
             pass
 
+    # WHY: README is in the Step-9 bump set AND the Step-11 staging list, so a
+    # README left stale by hand-editing re-creates exactly the 2.17.15 drift the
+    # bump-set entry was built to kill — the gate must see what the bump writes.
+    readme = plugin_root / "README.md"
+    if readme.exists():
+        try:
+            m = re.search(r"^\*\*Version\*\*: (\d+\.\d+\.\d+)$", readme.read_text(encoding="utf-8"), re.MULTILINE)
+            if m:
+                versions["README.md"] = m.group(1)
+        # best-effort probe — absence/failure is the legitimate 'not found' answer
+        except Exception:  # noqa: BLE001, S110
+            pass
+
     gi = _get_gi(plugin_root)
     py_files = list(gi.rglob("*.py")) if gi else [
         p for p in plugin_root.rglob("*.py")

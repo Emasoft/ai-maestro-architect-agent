@@ -38,7 +38,7 @@ Use this operation when:
 Before submission, verify all required sections are complete:
 
 ```bash
-python scripts/amaa_design_lifecycle.py --uuid <UUID> --action validate-completeness
+# Validate completeness against the checklist below
 ```
 
 Required sections:
@@ -53,7 +53,7 @@ Required sections:
 Transition the design from DRAFT to REVIEW state:
 
 ```bash
-python scripts/amaa_design_lifecycle.py --uuid <UUID> --transition REVIEW
+python scripts/amaa_design_lifecycle.py --uuid <UUID> --status review
 ```
 
 This command:
@@ -67,7 +67,7 @@ This command:
 Document the review request with scope and timeline:
 
 ```bash
-python scripts/amaa_design_lifecycle.py --uuid <UUID> --action create-review-request \
+# Post the review request: the review-request template below, sent via amaa_send_message.py
   --scope "Full design review" \
   --deadline "2026-02-05"
 ```
@@ -77,7 +77,7 @@ python scripts/amaa_design_lifecycle.py --uuid <UUID> --action create-review-req
 Specify who should review the design:
 
 ```bash
-python scripts/amaa_design_lifecycle.py --uuid <UUID> --action assign-reviewers \
+# Assign reviewers per the fleet edge table (see the main agent's R6 v3 rows)
   --reviewers "Alice,Bob,Charlie"
 ```
 
@@ -86,7 +86,7 @@ python scripts/amaa_design_lifecycle.py --uuid <UUID> --action assign-reviewers 
 Set up tracking for review comments. Comments can be added to the design document itself or tracked separately:
 
 ```bash
-python scripts/amaa_design_lifecycle.py --uuid <UUID> --action init-review-tracking
+# Track review state in the doc's own `## Review` section
 ```
 
 ### Step 6: Notify Reviewers
@@ -97,9 +97,9 @@ Send notifications to assigned reviewers that the design is ready for review.
 
 Copy this checklist and track your progress:
 
-- [ ] Run completeness validation: `--action validate-completeness`
+- [ ] Run completeness validation: the completeness checklist below
 - [ ] Verify all required sections are filled
-- [ ] Transition state to REVIEW: `--transition REVIEW`
+- [ ] Transition state to REVIEW: `status --status review`
 - [ ] Confirm state change in frontmatter
 - [ ] Create review request with scope and deadline
 - [ ] Assign at least 2 reviewers
@@ -113,21 +113,21 @@ Copy this checklist and track your progress:
 
 ```bash
 # Step 1: Validate completeness
-python scripts/amaa_design_lifecycle.py --uuid design-auth-20260130-abc123 --action validate-completeness
+# Validate completeness against the checklist below
 # Output: Completeness check passed. 8/8 required sections complete.
 
 # Step 2: Transition to REVIEW
-python scripts/amaa_design_lifecycle.py --uuid design-auth-20260130-abc123 --transition REVIEW
+python scripts/amaa_design_lifecycle.py --uuid design-auth-20260130-abc123 --status review
 # Output: State transitioned: DRAFT -> REVIEW
 
 # Step 3: Create review request
-python scripts/amaa_design_lifecycle.py --uuid design-auth-20260130-abc123 --action create-review-request \
+# Post the review request via amaa_send_message.py using the template below
   --scope "Full architecture review" \
   --deadline "2026-02-07"
 # Output: Review request created. Deadline: 2026-02-07
 
 # Step 4: Assign reviewers
-python scripts/amaa_design_lifecycle.py --uuid design-auth-20260130-abc123 --action assign-reviewers \
+# Assign reviewers per the fleet edge table
   --reviewers "SecurityLead,BackendLead"
 # Output: Assigned 2 reviewers to design
 ```
@@ -161,7 +161,7 @@ The review request is documented in the design file or a separate review file:
 |-------|-------|------------|
 | Completeness check failed | Missing required sections | Complete all required sections before submission |
 | Invalid state transition | Design not in DRAFT state | Can only transition to REVIEW from DRAFT |
-| UUID not found | Design not registered in index | Register design first using `--action register` |
+| UUID not found | Design not registered in index | Register design first using the registration step below (frontmatter `uuid:` field) |
 | No reviewers specified | Missing reviewer assignment | Assign at least one reviewer before proceeding |
 | Deadline in past | Invalid deadline date | Specify a future date for review deadline |
 

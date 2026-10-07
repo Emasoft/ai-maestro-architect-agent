@@ -247,8 +247,17 @@ def _notify_amcos_blocked_exit(blockers: list[str]) -> None:
 
 def main() -> None:
     """Main entry point for stop hook."""
-    # Read hook input (contains session context) - reserved for future use
-    _ = read_hook_input()
+    # Read hook input. WHY the session_id: Claude Code passes the session id in
+    # the Stop-hook stdin JSON, NOT as an env var — CLAUDE_CODE_SESSION_ID is not
+    # set in hook processes. Falling back to "default" made every session share
+    # one counter file, so one capped session reset the cap for all of them and
+    # a persistent blocker could block-8-kill the platform safety valve.
+    hook_input = read_hook_input()
+    session_id = (
+        hook_input.get("session_id")
+        or os.environ.get("CLAUDE_CODE_SESSION_ID")
+        or "default"
+    )
 
     # Find project root
     project_root = find_project_root()
@@ -276,7 +285,6 @@ def main() -> None:
     # and surrenders graceful handling to the platform. The cap (default 3,
     # override via CLAUDE_CODE_STOP_HOOK_BLOCK_CAP) yields gracefully after
     # giving the user a few chances to address the blockers.
-    session_id = os.environ.get("CLAUDE_CODE_SESSION_ID", "default")
     try:
         cap = int(os.environ.get("CLAUDE_CODE_STOP_HOOK_BLOCK_CAP", "3"))
     except ValueError:

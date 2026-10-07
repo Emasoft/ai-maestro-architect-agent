@@ -23,7 +23,11 @@ from pathlib import Path
 REQUIRED_FIELDS = ["uuid", "title", "status", "created", "updated"]
 
 # Valid status values (case-insensitive matching)
-VALID_STATUSES = ["draft", "review", "approved", "implemented", "deprecated", "rejected"]
+# WHY: mirrors amaa_design_lifecycle.VALID_STATUSES — the only statuses any
+# script can set. "superseded"/"archived" are real terminal states; the old
+# list accepted a phantom "rejected" no script can produce and red-flagged
+# legitimate terminal docs. Keep the two lists in lockstep.
+VALID_STATUSES = ["draft", "review", "approved", "implemented", "deprecated", "superseded", "archived"]
 
 # Regex pattern for UUID formats:
 # - Legacy GUUID format: GUUID-YYYYMMDD-NNNN

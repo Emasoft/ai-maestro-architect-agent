@@ -92,7 +92,11 @@ def is_path_gitignored(rel_path: str, patterns: list[str]) -> bool:
                 continue
 
         if is_anchored:
-            if fnmatch.fnmatch(rel_path, pattern):
+            # WHY the prefix check: an anchored dir pattern like `/reports/` must
+            # match every path UNDER it (reports/x.py), not just the dir itself.
+            # fnmatch(rel_path, 'reports') alone fails for children, so a .py
+            # inside a gitignored dir leaked into publish.py's version-bump walk.
+            if fnmatch.fnmatch(rel_path, pattern) or rel_path.startswith(pattern + "/"):
                 return True
         else:
             if fnmatch.fnmatch(rel_path, pattern):

@@ -276,7 +276,7 @@ uuid: GUUID-20260130-0001
 |------|-------|---------------|
 | UUID format | GUUID-YYYYMMDD-NNNN | GUUID-20260130-0001 |
 | Date format | YYYY-MM-DD | 2026-01-30 |
-| Status values | draft, review, approved, implemented, deprecated, rejected | draft |
+| Status values | draft, review, approved, implemented, deprecated, superseded, archived | draft |
 | Type values | pdr, spec, feature, decision, architecture, template | pdr |
 | Tags format | YAML list | [auth, security] |
 | Related format | YAML list of UUIDs | [GUUID-20260128-0001] |
@@ -289,7 +289,7 @@ uuid: GUUID-20260130-0001
 | Malformed YAML | Syntax error in frontmatter | Check for indentation, colons, quotes |
 | Invalid UUID format | UUID doesn't match pattern | Use GUUID-YYYYMMDD-NNNN format |
 | Invalid date format | Date not YYYY-MM-DD | Use ISO date format |
-| Unknown status value | Invalid status | Use: draft, review, approved, implemented, deprecated, rejected |
+| Unknown status value | Invalid status | Use: draft, review, approved, implemented, deprecated, superseded, archived |
 | File not found | Path incorrect | Verify file path and name |
 | Encoding error | Non-UTF-8 encoding | Convert file to UTF-8 |
 

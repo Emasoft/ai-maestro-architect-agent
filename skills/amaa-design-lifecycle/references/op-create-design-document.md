@@ -78,7 +78,7 @@ The initial state must always be DRAFT. This is set in the frontmatter `status` 
 Add the new design to the design index file:
 
 ```bash
-python scripts/amaa_design_lifecycle.py --uuid design-auth-20260130-abc123 --action register
+python scripts/amaa_design_uuid.py --file docs/design/specs/design-auth-20260130-abc123.md --type SPEC
 ```
 
 This updates `design/requirements/index.json` with the new entry.
@@ -108,7 +108,7 @@ Copy this checklist and track your progress:
 - [ ] Copy template to `docs_dev/design/` with UUID-based filename
 - [ ] Populate all required frontmatter fields
 - [ ] Verify status is set to `draft`
-- [ ] Register design in index using `amaa_design_lifecycle.py --action register`
+- [ ] Register the design: its `uuid:` frontmatter field is written (registration step above)
 - [ ] Complete all template sections with design content
 - [ ] Add data flow diagrams if applicable
 - [ ] Document API specifications if applicable
@@ -128,7 +128,7 @@ python scripts/amaa_design_uuid.py --type design
 cp templates/design-template.md docs_dev/design/design-auth-system-20260130-7f3a2b.md
 
 # Step 3: Register in index
-python scripts/amaa_design_lifecycle.py --uuid design-auth-system-20260130-7f3a2b --action register
+python scripts/amaa_design_uuid.py --file docs/design/specs/design-auth-system-20260130-7f3a2b.md --type SPEC
 # Output: Registered design-auth-system-20260130-7f3a2b in design index
 ```
 

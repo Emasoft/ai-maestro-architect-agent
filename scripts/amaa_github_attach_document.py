@@ -243,14 +243,19 @@ def update_issue_labels(
     if type_label not in current_labels:
         labels_to_add.append(type_label)
 
+    # WHY: mirrors amaa_design_lifecycle.VALID_STATUSES (+ archived) — the only
+    # statuses any script can set. The phantom "implementing"/"completed" entries
+    # were unreachable and let a stale status:implementing label survive on the
+    # issue while the doc moved on (same defect TRDD-QW4ISL8Z removed from
+    # amaa_github_sync_status.py; this sibling copy kept it).
     status_labels = {
         "draft": "status:draft",
         "review": "status:review",
         "approved": "status:approved",
-        "implementing": "status:implementing",
-        "completed": "status:completed",
+        "implemented": "status:implemented",
         "deprecated": "status:deprecated",
         "superseded": "status:superseded",
+        "archived": "status:archived",
     }
 
     new_status_label = status_labels.get(status)

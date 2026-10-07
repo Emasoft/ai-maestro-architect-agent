@@ -495,7 +495,7 @@ All projects use the canonical **5-column kanban system** on GitHub Projects:
 | Script | Purpose |
 |--------|---------|
 | `scripts/publish.py` | Release pipeline — bypass-guard → lint → remote CPV `--strict` validate → tests → bump → changelog → commit → push → release; installs `.githooks/pre-push` |
-| `scripts/amaa_design_lifecycle.py` | Design-document state machine (incl. the `IMPLEMENTING → REVIEW` redesign loop) |
+| `scripts/amaa_design_lifecycle.py` | Design-document state machine (incl. the `IMPLEMENTED → REVIEW` redesign loop) |
 | `scripts/amaa_design_validate.py` | Validate the architect's own design documents (frontmatter, UUID, status) |
 | `scripts/amaa_requirement_analysis.py` | Requirement analysis tooling |
 | `scripts/amaa_download.py` | Plugin download utility |

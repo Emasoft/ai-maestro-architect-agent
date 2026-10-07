@@ -38,7 +38,7 @@ Use this operation when:
 Check that all review comments have been addressed:
 
 ```bash
-python scripts/amaa_design_lifecycle.py --uuid <UUID> --action check-review-status
+python scripts/amaa_design_search.py --uuid <UUID> --output content  # read status + review section
 ```
 
 Expected output: "All review comments resolved. Ready for approval."
@@ -48,7 +48,7 @@ Expected output: "All review comments resolved. Ready for approval."
 Verify that reviewers have approved:
 
 ```bash
-python scripts/amaa_design_lifecycle.py --uuid <UUID> --action list-approvals
+# List approvals by reading the doc's `## Approval log` section
 ```
 
 At minimum, require approval from:
@@ -60,7 +60,7 @@ At minimum, require approval from:
 Transition the design from REVIEW to APPROVED:
 
 ```bash
-python scripts/amaa_design_lifecycle.py --uuid <UUID> --transition APPROVED
+python scripts/amaa_design_lifecycle.py --uuid <UUID> --status approved
 ```
 
 This command:
@@ -74,7 +74,7 @@ This command:
 Generate GitHub Issues or task entries for implementation:
 
 ```bash
-python scripts/amaa_design_lifecycle.py --uuid <UUID> --action create-implementation-tasks
+# Create implementation tasks per the handoff workflow (see amaa-requirements-analysis)
 ```
 
 This creates tasks based on the module breakdown in the design document.
@@ -84,7 +84,7 @@ This creates tasks based on the module breakdown in the design document.
 Alert the implementation team that the design is approved and ready:
 
 ```bash
-python scripts/amaa_design_lifecycle.py --uuid <UUID> --action notify-implementers
+python scripts/amaa_send_message.py --to <implementer> --subject "Design approved" --message "<UUID>"
 ```
 
 ### Step 6: Link to GitHub Issues
@@ -92,7 +92,7 @@ python scripts/amaa_design_lifecycle.py --uuid <UUID> --action notify-implemente
 Associate the design with GitHub Issues for traceability:
 
 ```bash
-python scripts/amaa_design_lifecycle.py --uuid <UUID> --action link-github-issues \
+# Link GitHub issues: add them to the doc's `related_issues:` frontmatter list
   --issues "123,124,125"
 ```
 
@@ -103,7 +103,7 @@ Copy this checklist and track your progress:
 - [ ] Verify all review comments are resolved
 - [ ] Confirm reviewer approvals (minimum 1 required)
 - [ ] Check no blocking issues remain
-- [ ] Transition state to APPROVED: `--transition APPROVED`
+- [ ] Transition state to APPROVED: `status --status approved`
 - [ ] Verify state change in frontmatter and index
 - [ ] Create implementation tasks from design modules
 - [ ] Link to relevant GitHub Issues
@@ -116,22 +116,22 @@ Copy this checklist and track your progress:
 
 ```bash
 # Step 1: Check review status
-python scripts/amaa_design_lifecycle.py --uuid design-auth-20260130-abc123 --action check-review-status
+python scripts/amaa_design_search.py --uuid design-auth-20260130-abc123 --output content
 # Output: All 5 review comments resolved. Ready for approval.
 
 # Step 2: List approvals
-python scripts/amaa_design_lifecycle.py --uuid design-auth-20260130-abc123 --action list-approvals
+# List approvals by reading the doc's `## Approval log` section
 # Output:
 # Approvals:
 # - SecurityLead: APPROVED (2026-02-04)
 # - BackendLead: APPROVED (2026-02-05)
 
 # Step 3: Transition to APPROVED
-python scripts/amaa_design_lifecycle.py --uuid design-auth-20260130-abc123 --transition APPROVED
+python scripts/amaa_design_lifecycle.py --uuid design-auth-20260130-abc123 --status approved
 # Output: State transitioned: REVIEW -> APPROVED
 
 # Step 4: Create implementation tasks
-python scripts/amaa_design_lifecycle.py --uuid design-auth-20260130-abc123 --action create-implementation-tasks
+# Create implementation tasks per the handoff workflow
 # Output:
 # Created 4 implementation tasks:
 # - Task 1: Implement auth-service module
@@ -140,7 +140,7 @@ python scripts/amaa_design_lifecycle.py --uuid design-auth-20260130-abc123 --act
 # - Task 4: Integration testing
 
 # Step 5: Link to GitHub Issues
-python scripts/amaa_design_lifecycle.py --uuid design-auth-20260130-abc123 --action link-github-issues \
+# Link GitHub issues in `related_issues:`
   --issues "156,157,158,159"
 # Output: Linked design to GitHub Issues #156, #157, #158, #159
 ```

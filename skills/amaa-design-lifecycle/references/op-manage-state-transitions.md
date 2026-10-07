@@ -64,7 +64,7 @@ IMPLEMENTED / DEPRECATED / SUPERSEDED ──(archive subcommand)──► ARCHIV
 | ARCHIVED | Historical reference (terminal) | None |
 
 **ARCHIVED is reached only via the `archive` subcommand** (`amaa_design_lifecycle.py
-archive`), never via `--transition`, and only from IMPLEMENTED, DEPRECATED, or
+archive`), never via the `status` subcommand, and only from IMPLEMENTED, DEPRECATED, or
 SUPERSEDED (or `--force` to override). It has no edge in the transition table above
 because it is not part of the ordinary transition machine — the archive subcommand
 is its own guarded entry point that also moves the file.
@@ -82,15 +82,17 @@ have nowhere to route a surfaced design problem.
 Before transitioning, verify the current state:
 
 ```bash
-python scripts/amaa_design_lifecycle.py --uuid <UUID> --action check-state
+python scripts/amaa_design_lifecycle.py history --uuid <UUID>
 ```
 
 ### Step 3: Validate Proposed Transition
 
-Check if a transition is valid:
+Check the current status is a legal source for the target (the transition table
+in Step 1 is authoritative). The lifecycle script itself rejects an illegal
+transition and prints the allowed set from the current state:
 
 ```bash
-python scripts/amaa_design_transition.py --uuid <UUID> --from <CURRENT> --to <TARGET> --validate
+python scripts/amaa_design_lifecycle.py status --uuid <UUID> --status <target_state>
 ```
 
 ### Step 4: Execute State Transition
@@ -98,22 +100,21 @@ python scripts/amaa_design_transition.py --uuid <UUID> --from <CURRENT> --to <TA
 Perform the transition:
 
 ```bash
-python scripts/amaa_design_lifecycle.py --uuid <UUID> --transition <TARGET_STATE>
+python scripts/amaa_design_lifecycle.py status --uuid <UUID> --status <target_state>
 ```
 
 The script:
-1. Validates the transition is legal
-2. Checks prerequisites for the target state
-3. Updates the frontmatter
-4. Updates the design index
-5. Records the transition timestamp
+1. Validates the transition is legal against the transition table
+2. Rewrites `status:` and bumps `updated:` in the frontmatter
+3. Refuses (with the allowed set) anything the table does not permit, unless `--force`
+
 
 ### Step 5: Verify Transition Success
 
 Confirm the state change:
 
 ```bash
-python scripts/amaa_design_lifecycle.py --uuid <UUID> --action check-state
+python scripts/amaa_design_lifecycle.py history --uuid <UUID>
 ```
 
 ## State Transition Rules
@@ -125,7 +126,7 @@ python scripts/amaa_design_lifecycle.py --uuid <UUID> --action check-state
 - Completeness checklist passed
 
 ```bash
-python scripts/amaa_design_lifecycle.py --uuid <UUID> --transition REVIEW
+python scripts/amaa_design_lifecycle.py status --uuid <UUID> --status review
 ```
 
 ### REVIEW to APPROVED
@@ -135,7 +136,7 @@ python scripts/amaa_design_lifecycle.py --uuid <UUID> --transition REVIEW
 - At least one reviewer approval
 
 ```bash
-python scripts/amaa_design_lifecycle.py --uuid <UUID> --transition APPROVED
+python scripts/amaa_design_lifecycle.py status --uuid <UUID> --status approved
 ```
 
 ### REVIEW to DRAFT (Revision)
@@ -143,7 +144,7 @@ python scripts/amaa_design_lifecycle.py --uuid <UUID> --transition APPROVED
 **When to use:** Design needs significant changes based on review feedback.
 
 ```bash
-python scripts/amaa_design_lifecycle.py --uuid <UUID> --transition DRAFT
+python scripts/amaa_design_lifecycle.py status --uuid <UUID> --status draft
 ```
 
 ### APPROVED to IMPLEMENTED
@@ -154,7 +155,7 @@ python scripts/amaa_design_lifecycle.py --uuid <UUID> --transition DRAFT
 - All requirements implemented, testing passed
 
 ```bash
-python scripts/amaa_design_lifecycle.py --uuid <UUID> --transition IMPLEMENTED
+python scripts/amaa_design_lifecycle.py status --uuid <UUID> --status implemented
 ```
 
 ### IMPLEMENTED to REVIEW (Redesign loop)
@@ -174,7 +175,7 @@ implementation can correctly continue.
 - splits/groups it into new TRDDs (this design may become `SUPERSEDED`).
 
 ```bash
-python scripts/amaa_design_lifecycle.py --uuid <UUID> --transition REVIEW
+python scripts/amaa_design_lifecycle.py status --uuid <UUID> --status review
 ```
 
 ### IMPLEMENTED to ARCHIVED (archive subcommand)
@@ -182,7 +183,7 @@ python scripts/amaa_design_lifecycle.py --uuid <UUID> --transition REVIEW
 **Prerequisites:**
 - Completion report generated
 - Stakeholders notified
-- Only reachable via the `archive` subcommand — not `--transition` — from
+- Only reachable via the `archive` subcommand — not the `status` subcommand — from
   IMPLEMENTED, DEPRECATED, or SUPERSEDED (or `--force` to override)
 
 ```bash
@@ -207,22 +208,22 @@ Copy this checklist and track your progress:
 
 ```bash
 # Create new design - starts in DRAFT
-python scripts/amaa_design_lifecycle.py --uuid design-api-20260130-abc123 --action check-state
+python scripts/amaa_design_lifecycle.py history --uuid design-api-20260130-abc123
 # Output: Current state: DRAFT
 
 # Complete draft, submit for review
-python scripts/amaa_design_lifecycle.py --uuid design-api-20260130-abc123 --transition REVIEW
+python scripts/amaa_design_lifecycle.py status --uuid design-api-20260130-abc123 --status review
 # Output: State transitioned: DRAFT -> REVIEW
 
 # After review approval
-python scripts/amaa_design_lifecycle.py --uuid design-api-20260130-abc123 --transition APPROVED
+python scripts/amaa_design_lifecycle.py status --uuid design-api-20260130-abc123 --status approved
 # Output: State transitioned: REVIEW -> APPROVED
 
 # Begin implementation
-python scripts/amaa_design_lifecycle.py --uuid design-api-20260130-abc123 --transition IMPLEMENTED
+python scripts/amaa_design_lifecycle.py status --uuid design-api-20260130-abc123 --status implemented
 # Output: State transitioned: APPROVED -> IMPLEMENTED
 
-# Archive for history (archive subcommand, not --transition)
+# Archive for history (archive subcommand, not the status subcommand)
 python scripts/amaa_design_lifecycle.py archive --uuid design-api-20260130-abc123
 # Output: State transitioned: IMPLEMENTED -> ARCHIVED (terminal state)
 ```
@@ -231,15 +232,15 @@ python scripts/amaa_design_lifecycle.py archive --uuid design-api-20260130-abc12
 
 ```bash
 # Design is in REVIEW but needs major changes
-python scripts/amaa_design_lifecycle.py --uuid design-api-20260130-abc123 --action check-state
+python scripts/amaa_design_lifecycle.py history --uuid design-api-20260130-abc123
 # Output: Current state: REVIEW
 
 # Return to DRAFT for revision
-python scripts/amaa_design_lifecycle.py --uuid design-api-20260130-abc123 --transition DRAFT
+python scripts/amaa_design_lifecycle.py status --uuid design-api-20260130-abc123 --status draft
 # Output: State transitioned: REVIEW -> DRAFT (revision)
 
 # Make changes, then resubmit
-python scripts/amaa_design_lifecycle.py --uuid design-api-20260130-abc123 --transition REVIEW
+python scripts/amaa_design_lifecycle.py status --uuid design-api-20260130-abc123 --status review
 # Output: State transitioned: DRAFT -> REVIEW
 ```
 
@@ -247,23 +248,23 @@ python scripts/amaa_design_lifecycle.py --uuid design-api-20260130-abc123 --tran
 
 ```bash
 # Design is IMPLEMENTED; a MEMBER surfaced a design flaw via ORCH
-python scripts/amaa_design_lifecycle.py --uuid design-api-20260130-abc123 --action check-state
+python scripts/amaa_design_lifecycle.py history --uuid design-api-20260130-abc123
 # Output: Current state: IMPLEMENTED
 
 # Pull the design back to REVIEW to redesign
-python scripts/amaa_design_lifecycle.py --uuid design-api-20260130-abc123 --transition REVIEW
+python scripts/amaa_design_lifecycle.py status --uuid design-api-20260130-abc123 --status review
 # Output: State transitioned: IMPLEMENTED -> REVIEW (redesign loop)
 
 # Revise the design, re-approve, resume implementation
-python scripts/amaa_design_lifecycle.py --uuid design-api-20260130-abc123 --transition APPROVED
-python scripts/amaa_design_lifecycle.py --uuid design-api-20260130-abc123 --transition IMPLEMENTED
+python scripts/amaa_design_lifecycle.py status --uuid design-api-20260130-abc123 --status approved
+python scripts/amaa_design_lifecycle.py status --uuid design-api-20260130-abc123 --status implemented
 ```
 
 ### Example: Invalid Transition Error
 
 ```bash
 # Attempt invalid transition: DRAFT -> APPROVED (skipping REVIEW)
-python scripts/amaa_design_lifecycle.py --uuid design-api-20260130-abc123 --transition APPROVED
+python scripts/amaa_design_lifecycle.py status --uuid design-api-20260130-abc123 --status approved
 # Output: ERROR: Invalid state transition
 # Cannot transition from DRAFT to APPROVED
 # Valid transitions from DRAFT: REVIEW
@@ -283,7 +284,7 @@ python scripts/amaa_design_lifecycle.py --uuid design-api-20260130-abc123 --tran
 
 `IMPLEMENTED → REVIEW` is the redesign-loop re-entry edge (see the rule above).
 `archive-only` means the transition is reachable exclusively through the
-`archive` subcommand (or `--force`), never through `--transition`.
+`archive` subcommand (or `--force`), never through the `status` subcommand.
 
 ## Error Handling
 

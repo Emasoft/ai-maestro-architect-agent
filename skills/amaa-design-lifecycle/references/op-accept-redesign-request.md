@@ -49,7 +49,7 @@ answer in one message.
 ### Step 2: Re-enter REVIEW
 
 ```bash
-python scripts/amaa_design_lifecycle.py --uuid <UUID> --transition REVIEW
+python scripts/amaa_design_lifecycle.py --uuid <UUID> --status review
 # Output: State transitioned: IMPLEMENTED -> REVIEW (redesign loop)
 ```
 
