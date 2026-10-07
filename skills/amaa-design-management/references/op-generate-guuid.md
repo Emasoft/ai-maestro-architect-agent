@@ -167,11 +167,12 @@ echo $DATE
 
 # Step 2: Find next sequence
 # Take the HIGHEST existing NNNN for today and add 1 — a count breaks when a sequence number has a gap
-ls docs/design/*/GUUID-${DATE}-* 2>/dev/null | sed -E "s/\.md$//" | grep -oE "[0-9]{4}$" | sort -n | tail -1
+ls docs/design/*/GUUID-${DATE}-* 2>/dev/null | sed -E "s/\.md$//; s/_v[0-9]{4}$//" | grep -oE "[0-9]{4}$" | sort -n | tail -1
 # Output: 0002 (the highest existing; next = 0002 + 1 → 0003. Empty output → first doc today → use 0001)
 
 # Step 3: Format sequence
 SEQ=$(printf "%04d" 3)
+# NOTE: when deriving SEQ from the output, use 10#$HIGHEST+1 — bare $((0008+1)) is octal in bash and errors on 8/9
 echo $SEQ
 # Output: 0003
 

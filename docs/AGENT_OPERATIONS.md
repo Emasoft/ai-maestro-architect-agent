@@ -364,6 +364,17 @@ I have completed the architecture design. The document is located at /path/to/fi
 5. **Produce deliverable** as specified by skill
 6. **Report completion** to AMCOS with file path
 
+
+### Doc Code Blocks: Execute Before Commit
+
+Every shell one-liner taught in skill reference docs MUST be executed at least
+once against fixture files (a scratch tree with realistic filenames, e.g.
+`GUUID-20260130-0001.md`) before it is committed. Reading the line is not
+verification: a 2026-10 review chain found a grep `$`-anchor that never
+matched `.md`-suffixed filenames — invisible to eight rounds of grep-based
+checking, obvious on the first run. Also state the CWD assumption (these
+scripts default `--project-root` to `Path.cwd()`).
+
 ---
 
 ## 10. HANDOFF PROTOCOL
