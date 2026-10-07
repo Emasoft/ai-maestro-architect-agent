@@ -27,6 +27,7 @@ Use this operation when:
 ## Prerequisites
 
 - Access to design document templates at `templates/design-template.md`
+- Run from the project root (the scripts default `--project-root` to the current directory)
 - Write access to design directories (`docs_dev/design/`, `design/requirements/`)
 - Requirements document or clear understanding of what needs to be designed
 - Understanding of the GUUID format for unique identification
@@ -123,10 +124,10 @@ Copy this checklist and track your progress:
 ```bash
 # Step 1: Generate UUID
 python scripts/amaa_design_uuid.py --type spec
-# (actually: PREFIX-TYPE-DATE-8HEX on one line, e.g. PROJ-DESIGN-20261007-38667f0e — default prefix PROJ from uuid.py, patterns.md-overridable)
+# (actually: PREFIX-TYPE-DATE-8HEX on one line, e.g. PROJ-SPEC-20261007-38667f0e — default prefix PROJ from uuid.py, patterns.md-overridable)
 
 # Step 2: Create document
-cp templates/design-template.md docs_dev/design/PROJ-SPEC-20260130-7f3a2b4c.md
+cp templates/design-template.md docs/design/specs/PROJ-SPEC-20260130-7f3a2b4c.md
 
 # Step 3: Register in index
 # ADDED: docs/design/specs/PROJ-SPEC-20260130-7f3a2b4c.md -> PROJ-SPEC-20260130-7f3a2b4c
