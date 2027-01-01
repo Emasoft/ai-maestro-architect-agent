@@ -2,6 +2,8 @@
 
 This document defines standardized protocols for handling edge cases and failure scenarios in the Architect Agent (amaa-) plugin.
 
+> **Target repo:** commands in this file use `$OWNER_REPO`. Set `OWNER_REPO=<owner>/<repo>` in the same shell call. If it is unset, `gh` silently acts on the repository of the current folder.
+
 ## Table of Contents
 
 - 1.0 AI Maestro Unavailable

@@ -1,5 +1,7 @@
 # Plan Approval and Transition Reference
 
+> **Target repo:** commands in this file use `$OWNER_REPO`. Set `OWNER_REPO=<owner>/<repo>` in the same shell call. If it is unset, `gh` silently acts on the repository of the current folder.
+
 ## Table of Contents
 - 3.1 When to approve the plan
 - 3.2 Prerequisites for plan approval

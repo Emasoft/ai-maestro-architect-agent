@@ -4,6 +4,8 @@ operation: approve-plan
 
 # Approve Plan Operation
 
+> **Target repo:** commands in this file use `$OWNER_REPO`. Set `OWNER_REPO=<owner>/<repo>` in the same shell call. If it is unset, `gh` silently acts on the repository of the current folder.
+
 ## Contents
 
 - [When to Use](#when-to-use)

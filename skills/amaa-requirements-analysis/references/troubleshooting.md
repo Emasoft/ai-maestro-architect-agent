@@ -1,5 +1,7 @@
 # Troubleshooting Reference
 
+> **Target repo:** commands in this file use `$OWNER_REPO`. Set `OWNER_REPO=<owner>/<repo>` in the same shell call. If it is unset, `gh` silently acts on the repository of the current folder.
+
 ## Table of Contents
 - 5.1 When /amaa-start-planning fails
 - 5.2 When Checking Planning Status Shows Errors

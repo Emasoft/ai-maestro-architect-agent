@@ -160,7 +160,7 @@ Adds a comment like:
 
 ### Create All Labels
 
-> **Multi-Repo Rule**: All `gh` commands MUST include `--repo "$OWNER_REPO"`.
+> **Multi-Repo Rule**: All `gh` commands MUST include `--repo "$OWNER_REPO"`. Set `OWNER_REPO=<owner>/<repo>` before running any command.
 
 ```bash
 # Design category

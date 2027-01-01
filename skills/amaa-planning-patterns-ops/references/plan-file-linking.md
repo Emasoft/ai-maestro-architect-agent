@@ -1,5 +1,7 @@
 # Plan-to-GitHub Linking
 
+> **Target repo:** commands in this file use `$OWNER_REPO`. Set `OWNER_REPO=<owner>/<repo>` in the same shell call. If it is unset, `gh` silently acts on the repository of the current folder.
+
 ## Table of Contents
 
 - Purpose
