@@ -1,6 +1,58 @@
 # Changelog
 
 All notable changes to this project will be documented in this file.
+## [2.17.22] - 2027-01-01
+
+### Bug Fixes
+
+- Resolve 10 code-review findings across scripts, skills docs, and tests
+- Add missing `status` subcommand at 7 doc sites + stale output lines (review findings F1/F3/F6)
+- Move the CPV pin to v5.39.8, add a secret scan, stop trailing spaces in the changelog
+- Multi-repo compliance + governance v3 across 31 files
+
+### Documentation
+
+- Replace phantom output lines with the scripts' real stdout (review findings R1/R2/R3)
+- Fix residual phantom outputs found by third adversarial review (F1-F4)
+- Fix --format flag, bare-call, GUUID premise, and archive output (fourth review F1-F5)
+- Fix _v0001 first-version output, collision remedy, legacy checklist qualifier (fifth review F1-F3)
+- Gap-safe sequence rule, checklist scoping, dual-flow search example (sixth review F1-F3)
+- Strip .md suffix in sequence recipe — grep $-anchor missed real filenames (self-check before seventh review)
+- Relabel sequence-recipe output to real semantics (seventh review F2)
+- Version-suffix hardening, octal note, and the durable meta-lesson (eighth review F1/F2/Q5)
+- Witness clause, copy-safe octal note, sed-order pin (ninth review F1-F3)
+- Fix invalid example UUIDs — hex segment was 6 chars, validator demands 8 (tenth review F1 + self-check)
+- All example UUIDs now validator-valid; fictional format pattern replaced with the real one
+- Fix phantom --type design (argparse rejects it), wrong --output flag, ADDED type mismatch (eleventh review F1-F3)
+- Last generator-context PROJ-DESIGN literals → PROJ-SPEC; cp path aligned; CWD lines (twelfth review F1-F3, F7)
+- Add project-root CWD prerequisite to op-generate-design-uuid (missed file from previous commit)
+- Record the review chain's deferred list and close it (thirteenth review verdict: STOP)
+- Complete the deferral ledger per the closing review (all four items, trigger wording, audited CWD claim)
+- Fix skill examples that wrote or marked files executable inside the checkout
+- Clear the markdown findings the new CPV version reports
+- Name the repo variables without the undefined agent folder
+- Bring over the repo and owner flags the branch merge missed
+- State when the old CPV pin failed, not that it always did
+
+### Features
+
+- Update amaa-design-lifecycle skill with AI Maestro project scripts
+
+### Miscellaneous
+
+- Ignore credential files (janitor TRDD-V4DQJ1NV)
+- Ignore generated janitor memory reports
+- Track the sanitized final reports
+
+### Styling
+
+- End one report with a newline
+- Two line breaks in archived card DMIRQOCD
+
+### Merge
+
+- Feature/project-script-references into main
+
 ## [2.17.21] - 2026-10-02
 
 ### Bug Fixes
