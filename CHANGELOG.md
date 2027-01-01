@@ -1,6 +1,17 @@
 # Changelog
 
 All notable changes to this project will be documented in this file.
+## [2.18.1] - 2027-01-01
+
+### Bug Fixes
+
+- Tell the reader to set OWNER_REPO in 15 docs
+- Keep the table of contents at the top of edge-case-protocols
+
+### Documentation
+
+- Adopt 3-pillars spec 4.0.0 (TRDD-6YT0RQZE)
+
 ## [2.18.0] - 2027-01-01
 
 ### Bug Fixes
