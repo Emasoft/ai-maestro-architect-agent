@@ -532,7 +532,7 @@ the TRDD corpus, so moving a card means editing `column:` (plus the `git mv` whe
 the move crosses a lifecycle folder).
 
 The vocabulary is exactly **22 columns — 19 lifecycle + 3 exception**
-(3-pillars spec 3.0.0, §3P-KAN):
+(3-pillars spec 4.0.0, §3P-KAN):
 
 ```
 backburner → approval → design → design_ai_review
@@ -554,9 +554,13 @@ but must round-trip mutations back to the full 22. The LEGAL SET for `column:` i
 archival terminals). `superseded` is NOT a bracket value: it is one of the 22
 exception columns. Cards entered before 2026-08-23 are grandfathered (3P-KAN-21).
 
-`failed` is **not** terminal and is never archived: it stays in
-`design/tasks/` and returns to `dev` when its blocker clears. Giving up on
-one is an explicit `cancelled` — that, not a failed-archive, is the way out.
+`failed` is **not** terminal: it stays in `design/tasks/` and returns to `dev`
+or `design` when its cause is fixed. Never archive one automatically or as a
+routine step. Only an EXPRESS give-up decision archives it, as `failed`
+(3P-ZON-06): by MANAGER or CHIEF-OF-STAFF inside AI Maestro, where you as
+ARCHITECT only propose it; by the USER or the main agent outside it. An archived
+`failed` card is never retried; similar later work is a NEW card. `cancelled` is
+the non-archiving way out.
 
 ### On resume, the `## STATE` block is authoritative
 
