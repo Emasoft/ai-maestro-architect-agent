@@ -2,8 +2,6 @@
 
 This document defines standardized protocols for handling edge cases and failure scenarios in the Architect Agent (amaa-) plugin.
 
-> **Target repo:** commands in this file use `$OWNER_REPO`. Set `OWNER_REPO=<owner>/<repo>` in the same shell call. If it is unset, `gh` silently acts on the repository of the current folder.
-
 ## Table of Contents
 
 - 1.0 AI Maestro Unavailable
@@ -111,6 +109,8 @@ Orchestrator should pick up handoff file and begin module assignment.
 | Rate Limit | `gh api rate_limit --jq '.rate.remaining'` | Returns 0 |
 
 ### 2.2 Response Workflow
+
+> **Target repo:** the command below uses `$OWNER_REPO`. Set `OWNER_REPO=<owner>/<repo>` in the same shell call. If it is unset, `gh` silently acts on the repository of the current folder.
 
 1. **Cache any GitHub data needed**:
    ```bash
