@@ -1517,9 +1517,10 @@ Examples:
     # the strictness or work around the validator.
     if info.has_kind(ProjectKind.CLAUDE_PLUGIN):
         print(f"\n{BLUE}=== Step 5: CPV strict validate plugin (mandatory) ==={NC}")
-        # CPV is PINNED (@v5.39.8). Anything below v5.33.1 aborts here on every
-        # plugin: under uvx it compared its own package install with its whole
-        # repository and reported each file "deleted locally" (CPV #243, #261).
+        # CPV is PINNED (@v5.39.8). Do not go below v5.33.1: under uvx those
+        # versions can compare their own package install with the whole CPV
+        # repository and abort with every file "deleted locally" (CPV #243,
+        # #261). v5.4.0 passed here until 2026-10-02 and aborted on 2027-01-01.
         # BUMP PROTOCOL: this pin lives at FOUR sites —
         # scripts/publish.py (Step 4 lint + this Step 5 plugin gate),
         # .github/workflows/release.yml, .github/workflows/validate.yml. Bump ALL
