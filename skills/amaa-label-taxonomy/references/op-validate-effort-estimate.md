@@ -70,7 +70,7 @@ fi
 ### Step 4: Document Recommendation in Comment
 
 ```bash
-gh issue comment $ISSUE_NUMBER --body "_Posted by the Claude developing the **ai-maestro-architect-agent** (the ARCHITECT role; via the shared owner gh auth)._
+gh issue comment $ISSUE_NUMBER --repo "$OWNER_REPO" --body "_Posted by the Claude developing the **ai-maestro-architect-agent** (the ARCHITECT role; via the shared owner gh auth)._
 
 ## Effort Validation
 
@@ -110,7 +110,7 @@ echo "Current: $CURRENT"
 # Output: effort:s
 
 # Step 2: Comment with recommendation
-gh issue comment 123 --body "_Posted by the Claude developing the **ai-maestro-architect-agent** (the ARCHITECT role; via the shared owner gh auth)._
+gh issue comment 123 --repo "$OWNER_REPO" --body "_Posted by the Claude developing the **ai-maestro-architect-agent** (the ARCHITECT role; via the shared owner gh auth)._
 
 ## Effort Validation
 

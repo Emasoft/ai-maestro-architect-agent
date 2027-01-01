@@ -300,7 +300,7 @@ python3 scripts/check_plan_prerequisites.py --verbose
 # Skip the GitHub Issue creation step
 
 # Issues can be created manually later via gh CLI
-gh issue create --title "[Module] Auth Core" --body "_Posted by the Claude developing the **ai-maestro-architect-agent** (the ARCHITECT role; via the shared owner gh auth)._
+gh issue create --title "[Module] Auth Core" --repo "$OWNER_REPO" --body "_Posted by the Claude developing the **ai-maestro-architect-agent** (the ARCHITECT role; via the shared owner gh auth)._
 
 [Module issue body]" --label "module"
 ```

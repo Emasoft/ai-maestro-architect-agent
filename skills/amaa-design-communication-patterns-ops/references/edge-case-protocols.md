@@ -113,7 +113,7 @@ Orchestrator should pick up handoff file and begin module assignment.
 1. **Cache any GitHub data needed**:
    ```bash
    mkdir -p .claude/cache/github
-   gh issue list --json number,title,body,labels > .claude/cache/github/issues.json
+   gh issue list --repo "$OWNER_REPO" --json number,title,body,labels > .claude/cache/github/issues.json
    echo "$(date -Iseconds)" > .claude/cache/github/cached_at
    ```
 

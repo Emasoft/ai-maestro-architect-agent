@@ -87,7 +87,7 @@ Closes part of #$PARENT_ISSUE" \
 Update parent issue with links:
 
 ```bash
-gh issue comment $PARENT_ISSUE --body "_Posted by the Claude developing the **ai-maestro-architect-agent** (the ARCHITECT role; via the shared owner gh auth)._
+gh issue comment $PARENT_ISSUE --repo "$OWNER_REPO" --body "_Posted by the Claude developing the **ai-maestro-architect-agent** (the ARCHITECT role; via the shared owner gh auth)._
 
 ## Sub-Issues Created
 
@@ -173,7 +173,7 @@ Closes part of #123" \
   --label "effort:s"
 
 # Update parent with links
-gh issue comment 123 --body "_Posted by the Claude developing the **ai-maestro-architect-agent** (the ARCHITECT role; via the shared owner gh auth)._
+gh issue comment 123 --repo "$OWNER_REPO" --body "_Posted by the Claude developing the **ai-maestro-architect-agent** (the ARCHITECT role; via the shared owner gh auth)._
 
 ## Sub-Issues Created
 

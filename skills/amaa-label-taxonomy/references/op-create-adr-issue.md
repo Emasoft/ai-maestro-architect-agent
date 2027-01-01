@@ -115,7 +115,7 @@ $DECISION_STATEMENT
 
 ```bash
 # Comment on related implementation issue
-gh issue comment $RELATED_ISSUE --body "_Posted by the Claude developing the **ai-maestro-architect-agent** (the ARCHITECT role; via the shared owner gh auth)._
+gh issue comment $RELATED_ISSUE --repo "$OWNER_REPO" --body "_Posted by the Claude developing the **ai-maestro-architect-agent** (the ARCHITECT role; via the shared owner gh auth)._
 
 Related ADR: #$ADR_ISSUE_NUMBER
 
@@ -205,7 +205,7 @@ Use PostgreSQL for user storage.
   --label "priority:high"
 
 # Link to epic
-gh issue comment 123 --body "_Posted by the Claude developing the **ai-maestro-architect-agent** (the ARCHITECT role; via the shared owner gh auth)._
+gh issue comment 123 --repo "$OWNER_REPO" --body "_Posted by the Claude developing the **ai-maestro-architect-agent** (the ARCHITECT role; via the shared owner gh auth)._
 
 Related ADR: #$NEW_ADR_ISSUE
 

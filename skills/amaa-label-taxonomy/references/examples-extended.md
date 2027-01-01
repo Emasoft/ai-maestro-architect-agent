@@ -21,10 +21,10 @@ gh issue edit 123 --add-label "component:api" --add-label "component:database" -
 ```bash
 # Scenario: Issue #123 labeled effort:s but architecture reveals 3 components
 # Action: Recommend effort upgrade
-gh issue comment 123 --body "_Posted by the Claude developing the **ai-maestro-architect-agent** (the ARCHITECT role; via the shared owner gh auth)._
+gh issue comment 123 --repo "$OWNER_REPO" --body "_Posted by the Claude developing the **ai-maestro-architect-agent** (the ARCHITECT role; via the shared owner gh auth)._
 
 Architecture analysis suggests effort:m (3 components: API, DB, Auth)"
-gh issue edit 123 --remove-label "effort:s" --add-label "effort:m"
+gh issue edit 123 --remove-label "effort:s" --add-label "effort:m" --repo "$OWNER_REPO"
 # Result: Effort estimate now matches architecture complexity
 ```
 

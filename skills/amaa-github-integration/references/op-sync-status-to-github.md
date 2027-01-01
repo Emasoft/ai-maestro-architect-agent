@@ -61,7 +61,7 @@ Copy this checklist and track your progress:
 - [ ] Verify design document has `related_issues` in frontmatter
 - [ ] Note current design status (e.g., `status: approved`)
 - [ ] Run sync: `python scripts/amaa_github_sync_status.py --uuid <UUID>`
-- [ ] Verify labels updated: `gh issue view <N> --json labels`
+- [ ] Verify labels updated: `gh issue view <N> --repo "$OWNER_REPO" --json labels`
 - [ ] Optionally add status change comment: use `--comment` flag
 
 ## Examples

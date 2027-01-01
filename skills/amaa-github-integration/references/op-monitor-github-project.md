@@ -26,7 +26,7 @@ Trigger this operation when:
 
 - gh CLI installed and authenticated
 - GitHub Project exists and is accessible
-- Knowledge of the project owner and project number
+- Project owner set (`OWNER=<project owner>`) and project number known
 - AI Maestro running (for notifications)
 
 ## Procedure
@@ -34,20 +34,20 @@ Trigger this operation when:
 ### Step 1: List All Project Items
 
 ```bash
-gh project item-list --owner Emasoft --format json
+gh project item-list --owner "$OWNER" --format json
 ```
 
 ### Step 2: Get Specific Project Items with Details
 
 ```bash
-gh project item-list --owner Emasoft --project [PROJECT_NUMBER] --format json | jq '.items[] | {title, status, updatedAt}'
+gh project item-list --owner "$OWNER" --project [PROJECT_NUMBER] --format json | jq '.items[] | {title, status, updatedAt}'
 ```
 
 ### Step 3: Check for Recent Updates
 
 ```bash
 # Items updated in last 5 minutes
-gh project item-list --owner Emasoft --format json | jq --arg cutoff "$(date -v-5M -u +%Y-%m-%dT%H:%M:%SZ)" '.items[] | select(.updatedAt > $cutoff)'
+gh project item-list --owner "$OWNER" --format json | jq --arg cutoff "$(date -v-5M -u +%Y-%m-%dT%H:%M:%SZ)" '.items[] | select(.updatedAt > $cutoff)'
 ```
 
 ### Step 4: On External Change Detection
@@ -97,7 +97,7 @@ Copy this checklist and track your progress:
 
 ```bash
 # Poll for updates
-gh project item-list --owner Emasoft --format json | jq '.items[] | {title, status, updatedAt}'
+gh project item-list --owner "$OWNER" --format json | jq '.items[] | {title, status, updatedAt}'
 
 # Output:
 # {
@@ -123,7 +123,7 @@ gh project item-list --owner Emasoft --format json | jq '.items[] | {title, stat
 
 LAST_CHECK=$(cat /tmp/gh-project-last-check 2>/dev/null || echo "1970-01-01T00:00:00Z")
 
-UPDATES=$(gh project item-list --owner Emasoft --format json | \
+UPDATES=$(gh project item-list --owner "$OWNER" --format json | \
   jq --arg cutoff "$LAST_CHECK" '[.items[] | select(.updatedAt > $cutoff)]')
 
 if [ "$(echo "$UPDATES" | jq 'length')" -gt 0 ]; then

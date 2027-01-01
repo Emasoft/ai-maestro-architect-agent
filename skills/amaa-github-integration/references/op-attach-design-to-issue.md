@@ -81,7 +81,7 @@ Copy this checklist and track your progress:
 
 ```bash
 # Verify issue exists
-gh issue view 42
+gh issue view 42 --repo "$OWNER_REPO"
 
 # Output:
 # Feature: Add OAuth2 Support

@@ -79,7 +79,7 @@ gh issue edit $ISSUE_NUMBER \
 ### Step 4: Document Component Breakdown in Comment
 
 ```bash
-gh issue comment $ISSUE_NUMBER --body "_Posted by the Claude developing the **ai-maestro-architect-agent** (the ARCHITECT role; via the shared owner gh auth)._
+gh issue comment $ISSUE_NUMBER --repo "$OWNER_REPO" --body "_Posted by the Claude developing the **ai-maestro-architect-agent** (the ARCHITECT role; via the shared owner gh auth)._
 
 ## Architecture Analysis
 
@@ -107,7 +107,7 @@ OWNER_REPO="myorg/backend-api"  # Always set target repo first
 gh issue edit 123 --add-label "component:api" --add-label "component:database" --repo "$OWNER_REPO"
 
 # Step 2: Document in comment
-gh issue comment 123 --body "_Posted by the Claude developing the **ai-maestro-architect-agent** (the ARCHITECT role; via the shared owner gh auth)._
+gh issue comment 123 --repo "$OWNER_REPO" --body "_Posted by the Claude developing the **ai-maestro-architect-agent** (the ARCHITECT role; via the shared owner gh auth)._
 
 ## Architecture Analysis
 
