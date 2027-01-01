@@ -8,7 +8,7 @@
 > (`agents/ai-maestro-architect-agent-main-agent.md` → *Communication
 > Permissions*) and `~/.claude/rules/`; the authoritative task-pipeline model is
 > the **v2 `column:` schema** in `skills/amaa-prrd-trdd-kanban/SKILL.md` (and the
-> universal `prrd-trdd-kanban` skill in `ai-maestro-plugin`). This document is a
+> core `ama-*` skills in `ai-maestro-plugin`). This document is a
 > secondary ecosystem overview — where it disagrees with those, **they win.**
 >
 > **R6 v3 in one line:** the ARCHITECT is a *team-internal* role. Work intake and
@@ -80,8 +80,8 @@ AMOA ◄────────────────────────
 
 > **Canonical model = the v2 `column:` pipeline.** The authoritative task
 > pipeline is the TRDD **v2 `column:` schema** documented in
-> `skills/amaa-prrd-trdd-kanban/SKILL.md` and the universal `prrd-trdd-kanban`
-> skill in `ai-maestro-plugin`. The legacy "5-column" board
+> `skills/amaa-prrd-trdd-kanban/SKILL.md` and the core `ama-*` skills
+> in `ai-maestro-plugin`. The legacy "5-column" board
 > (Backlog/Pending/In Progress/Review/Completed) is **superseded** — do not use
 > it. Per-team column sets are **configurable** (Emasoft/ai-maestro#2, open at
 > time of writing); until that lands, use the v2 pipeline below.
