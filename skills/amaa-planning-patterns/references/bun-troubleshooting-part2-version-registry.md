@@ -1,6 +1,5 @@
 # Bun Troubleshooting: Version & Registry Issues (Part 2)
 
-
 ## Table of Contents
 
 - [5. Version Mismatch](#5-version-mismatch)
@@ -11,7 +10,6 @@
 > **Navigation**: [Index](bun-troubleshooting.md) | [Part 1: CI Publishing](bun-troubleshooting-part1-ci-publishing.md) | [Part 3: Permissions & Tests](bun-troubleshooting-part3-permissions-tests.md)
 
 This section covers version mismatch and registry configuration issues.
-
 
 ## 5. Version Mismatch
 

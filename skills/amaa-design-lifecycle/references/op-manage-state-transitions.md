@@ -4,9 +4,6 @@ operation: manage-state-transitions
 
 # Manage Design State Transitions
 
-
-
-
 ## Contents
 
 - When to Use
@@ -107,7 +104,6 @@ The script:
 1. Validates the transition is legal against the transition table
 2. Rewrites `status:` and bumps `updated:` in the frontmatter
 3. Refuses (with the allowed set) anything the table does not permit, unless `--force`
-
 
 ### Step 5: Verify Transition Success
 

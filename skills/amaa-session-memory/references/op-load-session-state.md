@@ -5,7 +5,6 @@ workflow-instruction: support
 
 # Operation: Load Session State on Start
 
-
 ## Contents
 
 - Purpose

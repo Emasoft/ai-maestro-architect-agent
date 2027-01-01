@@ -4,9 +4,6 @@ operation: modify-module
 
 # Modify Module Operation
 
-
-
-
 ## Contents
 
 - [When to Use](#when-to-use)

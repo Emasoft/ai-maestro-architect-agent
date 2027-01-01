@@ -4,9 +4,6 @@ operation: monitor-github-project
 
 # Monitor GitHub Project Kanban Board
 
-
-
-
 ## Contents
 
 - When to Use

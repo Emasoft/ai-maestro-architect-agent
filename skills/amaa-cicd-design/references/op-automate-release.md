@@ -5,7 +5,6 @@ workflow-instruction: support
 
 # Operation: Automate Multi-Platform Release
 
-
 ## Contents
 
 - Purpose

@@ -5,7 +5,6 @@ workflow-instruction: support
 
 # Operation: Write Architecture Decision Record (ADR)
 
-
 ## Contents
 
 - Purpose

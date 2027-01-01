@@ -4,9 +4,6 @@ operation: search-design-documents
 
 # Search Design Documents
 
-
-
-
 ## Contents
 
 - When to Use

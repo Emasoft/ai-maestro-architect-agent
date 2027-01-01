@@ -1,6 +1,5 @@
 # CI/CD Error Handling and Examples
 
-
 ## Table of Contents
 
 - Error Handling

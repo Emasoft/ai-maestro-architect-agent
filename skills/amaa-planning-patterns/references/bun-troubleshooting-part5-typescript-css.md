@@ -1,6 +1,5 @@
 # Bun Troubleshooting: TypeScript & CSS (Part 5)
 
-
 ## Table of Contents
 
 - [9. TypeScript Declarations](#9-typescript-declarations)
@@ -13,7 +12,6 @@
 This section covers TypeScript declaration generation and CSS bundling issues.
 
 ---
-
 
 ## 9. TypeScript Declarations
 

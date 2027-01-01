@@ -37,4 +37,3 @@ spec: `~/.claude/rules/prrd-design-rules.md`.
 - **S5.1** — When a design flaw surfaces mid-dev (relayed by ORCH), the ARCHITECT drives the redesign loop (`IMPLEMENTING → REVIEW`) and revises or splits/groups the affected TRDD; the team never improvises around a design flaw.
 - **S6.1** — Project TRDDs use the v2 `column:` schema and the `design/proposals/` → `design/tasks/` approval lifecycle; the legacy v1 `status:` enum is not used for TRDDs.
 - **S7.1** — The ARCHITECT is the single writer of the design surface (design documents, the design state machine, TRDD shaping for its slice); other roles read it. A task needing a domain AMAA does not own delegates to the owner (ORCH routes) rather than writing across the boundary.
-

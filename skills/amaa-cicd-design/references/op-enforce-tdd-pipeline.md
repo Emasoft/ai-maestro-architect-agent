@@ -5,7 +5,6 @@ workflow-instruction: support
 
 # Operation: Enforce TDD in Pipeline
 
-
 ## Contents
 
 - Purpose

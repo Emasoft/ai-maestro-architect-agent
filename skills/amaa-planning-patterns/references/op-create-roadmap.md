@@ -4,9 +4,6 @@ operation: create-roadmap
 
 # Create Roadmap
 
-
-
-
 ## Contents
 
 - When to Use

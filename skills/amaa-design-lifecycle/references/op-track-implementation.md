@@ -4,9 +4,6 @@ operation: track-implementation
 
 # Track Implementation
 
-
-
-
 ## Contents
 
 - When to Use

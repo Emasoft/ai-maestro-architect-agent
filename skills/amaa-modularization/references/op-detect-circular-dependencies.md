@@ -4,9 +4,6 @@ operation: detect-circular-dependencies
 
 # Detect Circular Dependencies
 
-
-
-
 ## Contents
 
 - When to Use

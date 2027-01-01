@@ -1,6 +1,5 @@
 # AI Maestro Message Examples
 
-
 ## Table of Contents
 
 - Example 1: Design Request Acknowledgment
@@ -10,7 +9,7 @@
 Concrete JSON examples showing the structure of messages sent through the `ai-maestro-plugin:agent-messaging` skill.
 
 > **Note**: These structures show conceptual message content. Use the `amp-send` CLI to send messages — it handles the exact API format automatically.
-
+>
 > **Self-Identification (PRRD G1.2 / persona)**: every message body below begins with the self-id line — `This is the Claude responsible for the ai-maestro-architect-agent project.` — before any content.
 
 ## Example 1: Design Request Acknowledgment

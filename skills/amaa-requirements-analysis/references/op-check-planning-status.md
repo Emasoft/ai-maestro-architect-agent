@@ -4,9 +4,6 @@ operation: check-planning-status
 
 # Check Planning Status Operation
 
-
-
-
 ## Contents
 
 - [When to Use](#when-to-use)

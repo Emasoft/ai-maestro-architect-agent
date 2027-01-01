@@ -4,9 +4,6 @@ operation: decompose-monolith
 
 # Decompose Monolith (Strangler Fig Pattern)
 
-
-
-
 ## Contents
 
 - When to Use

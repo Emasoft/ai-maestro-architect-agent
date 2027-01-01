@@ -1,6 +1,5 @@
 # AI Maestro Message Templates for AMAA
 
-
 ## Contents
 
 - 1.1 Sending Acknowledgment When Receiving Design Request from AMCOS
@@ -14,7 +13,7 @@
 ## Message Templates
 
 > **Recipient Resolution**: All recipient names below (e.g., `<AMCOS_SESSION_NAME>`) must be resolved dynamically at runtime. AMAA discovers its AMCOS via the `AMCOS_SESSION_NAME` environment variable (set by AMCOS at spawn time) or via the frozen AI Maestro CLI `amp-team-members --team <teamId>` (lists each member with its governance title/role — pick the chief-of-staff).
-
+>
 > **Self-Identification (PRRD G1.2 / persona)**: every message body below begins with the self-id line — `This is the Claude responsible for the ai-maestro-architect-agent project.` — before any content.
 
 ## 1.1 Sending Acknowledgment When Receiving Design Request from AMCOS

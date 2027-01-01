@@ -4,9 +4,6 @@ operation: generate-design-uuid
 
 # Generate UUID for Design Document
 
-
-
-
 ## Contents
 
 - When to Use

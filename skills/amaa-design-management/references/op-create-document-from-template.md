@@ -4,9 +4,6 @@ operation: create-document-from-template
 
 # Create Document from Template
 
-
-
-
 ## Contents
 
 - When to Use

@@ -5,7 +5,6 @@ workflow-instruction: support
 
 # Operation: Resume from Handoff Document
 
-
 ## Contents
 
 - Purpose

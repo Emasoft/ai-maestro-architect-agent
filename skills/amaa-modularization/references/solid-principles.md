@@ -5,8 +5,6 @@ description: "SOLID principles for modular design."
 
 # SOLID Principles for Modularization
 
-
-
 ## Table of Contents
 
 - [Overview](#overview)

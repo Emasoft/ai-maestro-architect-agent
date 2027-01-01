@@ -5,7 +5,6 @@ workflow-instruction: support
 
 # Operation: Perform 6 C's Quality Check
 
-
 ## Contents
 
 - Purpose

@@ -1,6 +1,5 @@
 # GitHub Actions Workflow Templates
 
-
 ## Contents
 
 - [Table of Contents](#table-of-contents)

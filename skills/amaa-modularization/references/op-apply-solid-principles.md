@@ -4,9 +4,6 @@ operation: apply-solid-principles
 
 # Apply SOLID Principles to Modularization
 
-
-
-
 ## Contents
 
 - When to Use

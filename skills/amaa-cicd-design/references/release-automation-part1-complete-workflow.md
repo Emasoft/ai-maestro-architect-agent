@@ -1,6 +1,5 @@
 # Release Automation: Complete Release Workflow
 
-
 ---
 
 > **Parent document**: [release-automation.md](release-automation.md)

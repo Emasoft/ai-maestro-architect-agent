@@ -5,9 +5,6 @@ description: Operation procedure for adding component labels to an issue after a
 
 # Operation: Add Component Labels
 
-
-
-
 ## Contents
 
 - [Purpose](#purpose)

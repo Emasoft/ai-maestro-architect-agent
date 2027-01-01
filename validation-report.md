@@ -48,4 +48,3 @@ Details:
 ------------------------------------------------------------
 ! MINOR issues found - may affect UX
 SUMMARY: CRITICAL=0 MAJOR=0 MINOR=25 NIT=1 WARNING=7
-

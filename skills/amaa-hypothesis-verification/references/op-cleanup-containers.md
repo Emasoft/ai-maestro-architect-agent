@@ -5,7 +5,6 @@ workflow-instruction: support
 
 # Operation: Clean Up Experiment Containers
 
-
 ## Contents
 
 - Purpose

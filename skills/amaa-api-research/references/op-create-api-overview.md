@@ -5,7 +5,6 @@ workflow-instruction: support
 
 # Operation: Create API Overview Document
 
-
 ## Contents
 
 - Purpose

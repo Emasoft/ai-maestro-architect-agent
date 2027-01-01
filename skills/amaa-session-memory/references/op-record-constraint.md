@@ -5,7 +5,6 @@ workflow-instruction: support
 
 # Operation: Record Discovered Constraint
 
-
 ## Contents
 
 - Purpose

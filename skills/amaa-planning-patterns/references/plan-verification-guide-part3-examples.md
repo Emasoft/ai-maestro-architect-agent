@@ -14,7 +14,7 @@
 
 **Verification checklist**:
 
-```markdown
+````markdown
 ## Task: Implement password reset functionality
 
 ### Task Description
@@ -75,7 +75,7 @@ All tests passed, no failures or errors
 - TASK-457: Add rate limiting to password reset
 - TASK-458: Update password reset documentation
 - TASK-459: Deploy password reset to production
-```
+````
 
 ---
 
@@ -85,7 +85,7 @@ All tests passed, no failures or errors
 
 **Verification checklist**:
 
-```markdown
+````markdown
 ## Task: Write API integration guide
 
 ### Task Description
@@ -151,7 +151,7 @@ All hyperlinks in document are valid and reachable
 ### Dependencies Unblocked
 - TASK-560: Publish API integration guide to public docs
 - TASK-561: Add guide link to API homepage
-```
+````
 
 ---
 
@@ -161,7 +161,7 @@ All hyperlinks in document are valid and reachable
 
 **Verification checklist**:
 
-```markdown
+````markdown
 ## Task: Migrate database from PostgreSQL 14 to 16
 
 ### Task Description
@@ -239,7 +239,7 @@ Migration verification passed all checks:
 - TASK-670: Decommission PostgreSQL 14 instance
 - TASK-671: Update monitoring for PG16 metrics
 - TASK-672: Document PG16 migration lessons learned
-```
+````
 
 ---
 

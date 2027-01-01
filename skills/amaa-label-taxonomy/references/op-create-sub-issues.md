@@ -5,9 +5,6 @@ description: Operation procedure for creating component-specific sub-issues from
 
 # Operation: Create Sub-Issues
 
-
-
-
 ## Contents
 
 - Purpose

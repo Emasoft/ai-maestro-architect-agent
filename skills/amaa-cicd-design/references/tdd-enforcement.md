@@ -1,6 +1,5 @@
 # TDD Enforcement in CI/CD
 
-
 ## Contents
 
 - Use Cases (Quick Reference)

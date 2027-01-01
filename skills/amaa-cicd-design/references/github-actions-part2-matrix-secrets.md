@@ -1,6 +1,5 @@
 # GitHub Actions Part 2: Matrix Builds, Secrets, and Conditionals
 
-
 ## Contents
 
 - [Matrix Builds](#matrix-builds)

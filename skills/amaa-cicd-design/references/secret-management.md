@@ -1,6 +1,5 @@
 # Secret Management
 
-
 ## Contents
 
 - Use Cases (Quick Reference)

@@ -5,8 +5,6 @@ description: "Module boundary identification patterns."
 
 # Module Boundary Identification Patterns
 
-
-
 ## Table of Contents
 
 - Overview

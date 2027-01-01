@@ -1,6 +1,5 @@
 # Bun Troubleshooting: CI/CD Publishing Issues (Part 1)
 
-
 ## Table of Contents
 
 - [1. OIDC Authentication Error](#1-oidc-authentication-error)
@@ -13,7 +12,6 @@
 This section covers issues related to CI/CD publishing workflows.
 
 ---
-
 
 ## 1. OIDC Authentication Error
 

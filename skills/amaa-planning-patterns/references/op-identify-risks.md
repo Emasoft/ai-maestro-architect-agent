@@ -4,9 +4,6 @@ operation: identify-risks
 
 # Identify Risks
 
-
-
-
 ## Contents
 
 - When to Use

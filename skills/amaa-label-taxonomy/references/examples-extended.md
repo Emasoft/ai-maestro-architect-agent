@@ -1,6 +1,5 @@
 # AMAA Label Taxonomy - Extended Examples
 
-
 ## Table of Contents
 
 - Example 1: Adding Component Labels After Architecture Analysis

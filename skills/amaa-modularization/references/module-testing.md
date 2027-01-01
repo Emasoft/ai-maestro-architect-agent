@@ -5,8 +5,6 @@ description: "Testing strategies for modular systems."
 
 # Module Testing Strategies
 
-
-
 ## Table of Contents
 
 - Overview

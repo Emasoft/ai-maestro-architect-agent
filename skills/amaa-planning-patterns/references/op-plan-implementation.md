@@ -4,9 +4,6 @@ operation: plan-implementation
 
 # Plan Implementation Tasks
 
-
-
-
 ## Contents
 
 - When to Use

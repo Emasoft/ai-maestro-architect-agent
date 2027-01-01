@@ -1,6 +1,5 @@
 # GH CLI and GraphQL Scripts
 
-
 ## Contents
 
 - [Table of Contents](#table-of-contents)

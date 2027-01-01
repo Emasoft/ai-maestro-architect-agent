@@ -1,6 +1,5 @@
 # Design Lifecycle Procedures
 
-
 ## Table of Contents
 
 - PROCEDURE 1: Create New Design

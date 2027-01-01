@@ -5,7 +5,6 @@ workflow-instruction: support
 
 # Operation: Research REST API
 
-
 ## Contents
 
 - Purpose

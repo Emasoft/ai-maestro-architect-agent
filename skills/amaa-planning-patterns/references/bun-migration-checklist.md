@@ -1,6 +1,5 @@
 # Bun Migration Checklist
 
-
 ## Table of Contents
 - Pre-Migration
 - Configuration

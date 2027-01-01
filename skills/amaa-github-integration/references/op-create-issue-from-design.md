@@ -4,9 +4,6 @@ operation: create-issue-from-design
 
 # Create GitHub Issue from Design Document
 
-
-
-
 ## Contents
 
 - [When to Use](#when-to-use)

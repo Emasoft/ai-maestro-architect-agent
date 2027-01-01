@@ -1,6 +1,5 @@
 # GitHub Actions Workflow Templates
 
-
 ---
 
 Reference templates for CI/CD pipelines used by the DevOps Expert Agent.

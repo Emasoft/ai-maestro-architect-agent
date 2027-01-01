@@ -4,9 +4,6 @@ operation: add-requirement-section
 
 # Add Requirement Section Operation
 
-
-
-
 ## Contents
 
 - [When to Use](#when-to-use)

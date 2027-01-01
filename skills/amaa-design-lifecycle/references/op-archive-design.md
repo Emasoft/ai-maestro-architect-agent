@@ -4,9 +4,6 @@ operation: archive-design
 
 # Complete and Archive Design
 
-
-
-
 ## Contents
 
 - When to Use

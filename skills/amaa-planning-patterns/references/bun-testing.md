@@ -1,6 +1,5 @@
 # Bun Testing Reference Index
 
-
 ## Table of Contents
 
 - Parts Overview

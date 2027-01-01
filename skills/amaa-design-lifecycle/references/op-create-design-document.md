@@ -4,9 +4,6 @@ operation: create-design-document
 
 # Create New Design Document
 
-
-
-
 ## Contents
 
 - [When to Use](#when-to-use)
@@ -45,7 +42,6 @@ The UUID follows the format: `PREFIX-TYPE-YYYYMMDD-HEX8` (e.g. `PROJ-SPEC-202601
 
 ```bash
 ```
-
 
 ### Step 2: Create Design Document from Template
 

@@ -1,6 +1,5 @@
 # Handoff Document Format
 
-
 ## Contents
 
 - Overview

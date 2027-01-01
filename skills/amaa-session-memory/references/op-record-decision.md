@@ -5,7 +5,6 @@ workflow-instruction: support
 
 # Operation: Record Architecture Decision
 
-
 ## Contents
 
 - Purpose

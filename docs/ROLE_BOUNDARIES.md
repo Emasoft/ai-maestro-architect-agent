@@ -16,7 +16,7 @@
 > boundary; **MANAGER (AMAMA) reaches team-internal agents ONLY via AMCOS**;
 > there is a direct **AMAA → AMOA** edge for design handoffs; and ARCHITECT
 > peers route via the **ORCHESTRATOR (AMOA)**.
-
+>
 > **Note**: This is a local reference copy. The authoritative source for role boundaries and governance rules is the `team-governance` skill in the AI Maestro core system.
 
 **CRITICAL: This document defines the strict boundaries between agent roles. Violating these boundaries breaks the system architecture.**

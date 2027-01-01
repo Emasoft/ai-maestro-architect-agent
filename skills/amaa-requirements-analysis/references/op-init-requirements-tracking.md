@@ -4,9 +4,6 @@ operation: init-requirements-tracking
 
 # Initialize Requirements Tracking Operation
 
-
-
-
 ## Contents
 
 - When to Use

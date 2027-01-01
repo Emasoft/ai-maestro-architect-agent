@@ -4,9 +4,6 @@ operation: design-architecture
 
 # Design System Architecture
 
-
-
-
 ## Contents
 
 - When to Use

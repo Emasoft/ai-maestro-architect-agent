@@ -1,6 +1,5 @@
 # Style Guidelines for Architecture Designs
 
-
 ## Table of Contents
 
 - CSS Framework Policy

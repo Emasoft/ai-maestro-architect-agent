@@ -1,6 +1,5 @@
 # Cross-Platform Build Automation
 
-
 ## Contents
 
 - [Use Cases (Quick Reference)](#use-cases-quick-reference)

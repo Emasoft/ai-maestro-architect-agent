@@ -1,6 +1,5 @@
 # Proactive Handoff Protocol
 
-
 ## Table of Contents
 
 - Standard Handoff Format

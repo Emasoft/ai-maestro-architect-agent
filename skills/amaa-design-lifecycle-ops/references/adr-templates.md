@@ -1,6 +1,5 @@
 # ADR Templates
 
-
 ## Table of Contents
 
 - Standard ADR Template

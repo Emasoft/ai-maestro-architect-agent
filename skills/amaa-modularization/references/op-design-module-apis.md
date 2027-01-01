@@ -4,9 +4,6 @@ operation: design-module-apis
 
 # Design Module APIs
 
-
-
-
 ## Contents
 
 - When to Use

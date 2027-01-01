@@ -4,9 +4,6 @@ operation: verify-gh-cli-auth
 
 # Verify gh CLI Authentication
 
-
-
-
 ## Contents
 
 - When to Use

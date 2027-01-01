@@ -4,9 +4,6 @@ operation: send-ai-maestro-message
 
 # Send AI Maestro Inter-Agent Message
 
-
-
-
 ## Contents
 
 - When to Use

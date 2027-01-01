@@ -5,7 +5,6 @@ workflow-instruction: support
 
 # Operation: Research Cloud Service API
 
-
 ## Contents
 
 - Purpose

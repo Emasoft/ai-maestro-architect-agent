@@ -1,6 +1,5 @@
 # Bun Troubleshooting: Permissions & Tests (Part 3)
 
-
 ## Table of Contents
 
 - [6. GitHub Release Permissions](#6-github-release-permissions)
@@ -13,7 +12,6 @@
 This section covers GitHub permissions and test timeout issues.
 
 ---
-
 
 ## 6. GitHub Release Permissions
 

@@ -1,6 +1,5 @@
 # GitHub Actions Part 1: Workflow Basics and Runners
 
-
 ## Contents
 
 - [Workflow Structure](#workflow-structure)

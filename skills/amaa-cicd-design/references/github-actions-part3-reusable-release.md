@@ -1,6 +1,5 @@
 # GitHub Actions Part 3: Reusable Workflows and Releases
 
-
 ## Contents
 
 - [Reusable Workflows](#reusable-workflows)

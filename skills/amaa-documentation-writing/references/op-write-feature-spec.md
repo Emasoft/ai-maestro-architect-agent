@@ -5,7 +5,6 @@ workflow-instruction: support
 
 # Operation: Write Feature Specification
 
-
 ## Contents
 
 - Purpose

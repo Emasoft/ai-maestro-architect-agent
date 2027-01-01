@@ -5,7 +5,6 @@ workflow-instruction: support
 
 # Operation: Write Process Documentation
 
-
 ## Contents
 
 - Purpose

@@ -1,6 +1,5 @@
 # Bun Advanced Features Part 9: Edge Cases and Troubleshooting
 
-
 ## Table of Contents
 
 - Overview
@@ -11,7 +10,6 @@
 This document covers edge cases and troubleshooting for Bun's advanced features. Due to the comprehensive nature of this content, it has been split into focused parts.
 
 ---
-
 
 ## Summary
 

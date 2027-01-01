@@ -4,9 +4,6 @@ operation: identify-module-boundaries
 
 # Identify Module Boundaries
 
-
-
-
 ## Contents
 
 - When to Use

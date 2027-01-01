@@ -232,8 +232,8 @@ Invalid: UUID-20250129-0001    (wrong prefix)
 
 3. **Tabs instead of spaces**
    ```yaml
-   # Wrong (tab character)
-   title:	"Test"
+   # Wrong (a tab character, shown here as <TAB>)
+   title:<TAB>"Test"
 
    # Correct (space)
    title: "Test"

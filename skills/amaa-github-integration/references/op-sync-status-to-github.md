@@ -4,9 +4,6 @@ operation: sync-status-to-github
 
 # Synchronize Design Status to GitHub Issue
 
-
-
-
 ## Contents
 
 - When to Use

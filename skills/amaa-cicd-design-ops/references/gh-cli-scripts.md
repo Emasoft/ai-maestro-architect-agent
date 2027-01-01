@@ -1,6 +1,5 @@
 # GH CLI and GraphQL Scripts
 
-
 ---
 
 Reference scripts for repository configuration and management using GitHub CLI.

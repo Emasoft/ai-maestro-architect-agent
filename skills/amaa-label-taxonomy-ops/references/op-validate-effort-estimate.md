@@ -5,9 +5,6 @@ description: "Validate effort estimates."
 
 # Operation: Validate Effort Estimate
 
-
-
-
 ## Contents
 
 - Purpose

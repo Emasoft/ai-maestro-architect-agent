@@ -1,6 +1,5 @@
 # Debugging GitHub Actions Workflows
 
-
 ## Contents
 
 - [Table of Contents](#table-of-contents)

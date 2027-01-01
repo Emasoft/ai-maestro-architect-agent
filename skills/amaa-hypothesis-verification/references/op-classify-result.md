@@ -5,7 +5,6 @@ workflow-instruction: support
 
 # Operation: Classify Verification Result
 
-
 ## Contents
 
 - Purpose

@@ -5,7 +5,6 @@ workflow-instruction: support
 
 # Operation: Create Authentication Guide
 
-
 ## Contents
 
 - Purpose

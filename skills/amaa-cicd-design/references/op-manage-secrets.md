@@ -5,7 +5,6 @@ workflow-instruction: support
 
 # Operation: Manage GitHub Secrets
 
-
 ## Contents
 
 - Purpose

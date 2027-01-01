@@ -1,6 +1,5 @@
 # Bun Advanced Features
 
-
 ## Table of Contents
 
 - Quick Reference

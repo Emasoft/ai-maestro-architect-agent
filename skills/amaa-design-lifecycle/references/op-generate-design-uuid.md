@@ -4,9 +4,6 @@ operation: generate-design-uuid
 
 # Generate Design UUID
 
-
-
-
 ## Contents
 
 - When to Use
@@ -63,7 +60,6 @@ For a specific feature name:
 ```bash
 python scripts/amaa_design_uuid.py --type spec --prefix DESIGN   # --prefix overrides the patterns.md prefix (uppercased)
 ```
-
 
 ### Step 3: Manual UUID Generation (Fallback)
 

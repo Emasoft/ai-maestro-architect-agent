@@ -4,9 +4,6 @@ operation: approve-design
 
 # Approve Design
 
-
-
-
 ## Contents
 
 - When to Use

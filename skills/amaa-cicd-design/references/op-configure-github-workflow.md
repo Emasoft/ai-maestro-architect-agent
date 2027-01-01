@@ -5,7 +5,6 @@ workflow-instruction: support
 
 # Operation: Configure GitHub Actions Workflow
 
-
 ## Contents
 
 - Purpose

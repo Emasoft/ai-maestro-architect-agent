@@ -4,9 +4,6 @@ operation: load-shared-template
 
 # Load and Use Shared Templates
 
-
-
-
 ## Contents
 
 - When to Use

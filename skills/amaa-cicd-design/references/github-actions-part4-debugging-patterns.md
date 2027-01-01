@@ -1,6 +1,5 @@
 # GitHub Actions Part 4: Debugging and Common Patterns
 
-
 ## Contents
 
 - [Debugging](#debugging)

@@ -4,9 +4,6 @@ operation: approve-plan
 
 # Approve Plan Operation
 
-
-
-
 ## Contents
 
 - [When to Use](#when-to-use)

@@ -5,7 +5,6 @@ workflow-instruction: support
 
 # Operation: Record Design Pattern Selection
 
-
 ## Contents
 
 - Purpose

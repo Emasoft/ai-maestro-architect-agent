@@ -4,9 +4,6 @@ operation: rapid-planning
 
 # Rapid Planning Under Pressure
 
-
-
-
 ## Contents
 
 - When to Use

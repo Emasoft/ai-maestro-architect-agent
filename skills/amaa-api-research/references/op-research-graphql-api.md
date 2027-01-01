@@ -5,7 +5,6 @@ workflow-instruction: support
 
 # Operation: Research GraphQL API
 
-
 ## Contents
 
 - Purpose

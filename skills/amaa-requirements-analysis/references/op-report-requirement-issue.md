@@ -4,9 +4,6 @@ operation: report-requirement-issue
 
 # Report Requirement Issue Operation
 
-
-
-
 ## Contents
 
 - When to Use

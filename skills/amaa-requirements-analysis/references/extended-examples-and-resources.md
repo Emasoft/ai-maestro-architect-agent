@@ -10,8 +10,6 @@ description: "Extended examples and resources."
 - Resources
 - Command Output Reference
 
-
-
 ## Error Handling Details
 
 Common errors encountered during the planning phase and how to resolve them:

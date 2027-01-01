@@ -1,6 +1,5 @@
 # Platform Test Protocols
 
-
 ---
 
 Reference for language-specific and cross-platform testing configurations.

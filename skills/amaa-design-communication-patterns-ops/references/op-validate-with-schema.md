@@ -4,9 +4,6 @@ operation: validate-with-schema
 
 # Validate with Shared Schema
 
-
-
-
 ## Contents
 
 - When to Use

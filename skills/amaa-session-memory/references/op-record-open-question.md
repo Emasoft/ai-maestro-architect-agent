@@ -5,7 +5,6 @@ workflow-instruction: support
 
 # Operation: Record Open Question
 
-
 ## Contents
 
 - Purpose

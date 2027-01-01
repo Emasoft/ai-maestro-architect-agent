@@ -5,7 +5,6 @@ workflow-instruction: support
 
 # Operation: Document Findings in Experimentation Report
 
-
 ## Contents
 
 - Purpose

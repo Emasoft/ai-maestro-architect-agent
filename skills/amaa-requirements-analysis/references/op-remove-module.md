@@ -4,9 +4,6 @@ operation: remove-module
 
 # Remove Module Operation
 
-
-
-
 ## Contents
 
 - [When to Use](#when-to-use)

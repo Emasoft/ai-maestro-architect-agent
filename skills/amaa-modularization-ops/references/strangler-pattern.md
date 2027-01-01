@@ -5,8 +5,6 @@ description: "Strangler Fig pattern for monolith migration."
 
 # Breaking Up Monoliths: The Strangler Fig Pattern
 
-
-
 ## Table of Contents
 
 - Overview

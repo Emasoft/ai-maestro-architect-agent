@@ -4,9 +4,6 @@ operation: validate-implementation
 
 # Validate Implementation Operation
 
-
-
-
 ## Contents
 
 - When to Use

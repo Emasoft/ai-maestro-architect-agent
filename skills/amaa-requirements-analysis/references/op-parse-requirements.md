@@ -4,9 +4,6 @@ operation: parse-requirements
 
 # Parse Requirements Operation
 
-
-
-
 ## Contents
 
 - When to Use

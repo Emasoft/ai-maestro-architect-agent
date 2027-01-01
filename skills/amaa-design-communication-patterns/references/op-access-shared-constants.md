@@ -4,9 +4,6 @@ operation: access-shared-constants
 
 # Access Shared Constants
 
-
-
-
 ## Contents
 
 - When to Use

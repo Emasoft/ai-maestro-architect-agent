@@ -5,7 +5,6 @@ workflow-instruction: support
 
 # Operation: Create Session Handoff Document
 
-
 ## Contents
 
 - Purpose

@@ -5,7 +5,6 @@ workflow-instruction: support
 
 # Operation: Set Up CI/CD Pipeline
 
-
 ## Contents
 
 - Purpose

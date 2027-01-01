@@ -5,7 +5,6 @@ workflow-instruction: support
 
 # Operation: Configure Branch Protection Rules
 
-
 ## Contents
 
 - Purpose

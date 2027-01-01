@@ -2,7 +2,7 @@
 
 Write your plan using this structure:
 
-```markdown
+````markdown
 # [Plan Title]
 
 ## Overview
@@ -111,7 +111,7 @@ HTTP Request --> Validate --> Transform --> Store --> Response
 v
 Log (async)
 
-````
+```
 
 ### Why This Structure
 
@@ -179,7 +179,7 @@ See `resources/diff-format.md` for specification.
 
   # More context to anchor the insertion point
   more_existing_code()
-````
+```
 
 ### Milestone N: ...
 
@@ -217,6 +217,4 @@ M1 ---> M2
 
 Independent milestones can execute in parallel during /plan-execution.
 
-```
-
-```
+````

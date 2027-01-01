@@ -1,6 +1,5 @@
 # Debugging GitHub Actions Workflows
 
-
 ---
 
 Reference guide for debugging CI/CD pipelines locally and in GitHub Actions.

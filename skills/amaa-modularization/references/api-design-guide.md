@@ -5,8 +5,6 @@ description: "Module API design principles and patterns."
 
 # API Design Guide for Module Interfaces
 
-
-
 ## Table of Contents
 
 - Overview

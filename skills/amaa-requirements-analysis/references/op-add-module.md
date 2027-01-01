@@ -4,9 +4,6 @@ operation: add-module
 
 # Add Module Operation
 
-
-
-
 ## Contents
 
 - [When to Use](#when-to-use)

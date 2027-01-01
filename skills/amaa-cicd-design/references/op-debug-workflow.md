@@ -5,7 +5,6 @@ workflow-instruction: support
 
 # Operation: Debug Failing GitHub Actions Workflow
 
-
 ## Contents
 
 - Purpose

@@ -4,9 +4,6 @@ operation: start-planning
 
 # Start Planning Operation
 
-
-
-
 ## Contents
 
 - [When to Use](#when-to-use)

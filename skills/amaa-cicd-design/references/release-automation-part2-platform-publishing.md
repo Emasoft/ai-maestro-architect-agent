@@ -1,6 +1,5 @@
 # Release Automation: Platform-Specific Publishing
 
-
 ---
 
 > **Parent document**: [release-automation.md](release-automation.md)

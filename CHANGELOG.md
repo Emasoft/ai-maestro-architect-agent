@@ -103,5 +103,3 @@ Aligns the plugin to 3-pillars spec 4.0.0 and Claude Code 2.1.249–2.1.284 (TRD
 - Update uv.lock
 - V2.17.11 (TRDD-G4OVFAJI)
 - V2.17.12
-
-

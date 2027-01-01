@@ -1,6 +1,5 @@
 # Release Automation
 
-
 ## Contents
 
 - Use Cases (Quick Reference)

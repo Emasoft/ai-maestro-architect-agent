@@ -5,7 +5,6 @@ workflow-instruction: support
 
 # Operation: Record Technology Stack Choice
 
-
 ## Contents
 
 - Purpose

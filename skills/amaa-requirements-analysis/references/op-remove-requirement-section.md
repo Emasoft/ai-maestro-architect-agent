@@ -4,9 +4,6 @@ operation: remove-requirement-section
 
 # Remove Requirement Section Operation
 
-
-
-
 ## Contents
 
 - [When to Use](#when-to-use)

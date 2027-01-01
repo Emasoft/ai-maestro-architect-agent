@@ -4,9 +4,6 @@ operation: modify-requirement-section
 
 # Modify Requirement Section Operation
 
-
-
-
 ## Contents
 
 - [When to Use](#when-to-use)

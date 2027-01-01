@@ -4,9 +4,6 @@ operation: attach-design-to-issue
 
 # Attach Design Document to Existing GitHub Issue
 
-
-
-
 ## Contents
 
 - [When to Use](#when-to-use)

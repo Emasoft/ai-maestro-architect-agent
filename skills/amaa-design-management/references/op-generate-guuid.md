@@ -4,9 +4,6 @@ operation: generate-guuid
 
 # Generate GUUID
 
-
-
-
 ## Contents
 
 - When to Use
@@ -52,9 +49,7 @@ GUUID-YYYYMMDD-NNNN
 
 **Full example:** `GUUID-20260130-0001`
 
-
 > NOTE: this GUUID-YYYYMMDD-NNNN scheme is the LEGACY format (still accepted by the validator). The script generator produces `PREFIX-TYPE-YYYYMMDD-8HEX` (e.g. `PROJ-SPEC-20260130-7f3a2b4c`) — script users get that shape, not a sequence.
-
 
 ### Step 2: Generate Using Script (Recommended)
 Use the automated generation script:

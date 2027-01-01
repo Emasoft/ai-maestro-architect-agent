@@ -5,9 +5,6 @@ description: Operation procedure for creating Architecture Decision Record (ADR)
 
 # Operation: Create ADR Issue
 
-
-
-
 ## Contents
 
 - Purpose

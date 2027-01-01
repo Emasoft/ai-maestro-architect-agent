@@ -5,7 +5,6 @@ parent-skill: amaa-github-integration
 
 # Design Lifecycle Workflow
 
-
 ## Table of Contents
 
 - Steps

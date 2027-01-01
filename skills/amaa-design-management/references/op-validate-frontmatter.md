@@ -4,9 +4,6 @@ operation: validate-frontmatter
 
 # Validate Document Frontmatter
 
-
-
-
 ## Contents
 
 - When to Use

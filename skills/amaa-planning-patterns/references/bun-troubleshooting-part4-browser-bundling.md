@@ -1,6 +1,5 @@
 # Bun Troubleshooting: Browser Bundling (Part 4)
 
-
 ## Table of Contents
 
 - [3. Node.js Modules in Browser](#3-nodejs-modules-in-browser)
@@ -13,7 +12,6 @@
 This section covers issues when bundling code for browser environments.
 
 ---
-
 
 ## 3. Node.js Modules in Browser
 

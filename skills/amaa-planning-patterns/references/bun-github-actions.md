@@ -1,6 +1,5 @@
 # Bun GitHub Actions Reference Index
 
-
 ## Table of Contents
 
 - Part 1: CI and Publishing

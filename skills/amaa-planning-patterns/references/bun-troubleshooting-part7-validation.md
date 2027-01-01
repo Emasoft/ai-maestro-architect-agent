@@ -1,6 +1,5 @@
 # Bun Troubleshooting: Validation Issues (Part 7)
 
-
 ## Table of Contents
 
 - [12. JSON Validation Fails on tsconfig.json](#12-json-validation-fails-on-tsconfigjson)
@@ -13,7 +12,6 @@
 > **Navigation**: [Index](bun-troubleshooting.md) | [Part 6: Sourcemaps](bun-troubleshooting-part6-sourcemaps.md)
 
 This section covers JSON validation, UMD validation, and version banner issues.
-
 
 ## 12. JSON Validation Fails on tsconfig.json
 

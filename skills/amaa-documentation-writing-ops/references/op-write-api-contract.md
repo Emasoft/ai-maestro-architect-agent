@@ -5,7 +5,6 @@ workflow-instruction: support
 
 # Operation: Write API Contract Document
 
-
 ## Contents
 
 - Purpose

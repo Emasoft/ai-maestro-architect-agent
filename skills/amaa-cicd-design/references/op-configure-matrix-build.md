@@ -5,7 +5,6 @@ workflow-instruction: support
 
 # Operation: Configure Cross-Platform Matrix Build
 
-
 ## Contents
 
 - Purpose

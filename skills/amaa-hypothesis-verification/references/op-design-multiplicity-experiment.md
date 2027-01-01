@@ -5,7 +5,6 @@ workflow-instruction: support
 
 # Operation: Design Experiment with Multiplicity Rule
 
-
 ## Contents
 
 - Purpose

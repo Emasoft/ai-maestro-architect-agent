@@ -1,6 +1,5 @@
 # npm Publishing with Bun Projects - Complete Reference
 
-
 ## Table of Contents
 
 - [Document Structure](#document-structure)
@@ -15,7 +14,6 @@
 This reference covers all aspects of publishing npm packages from Bun projects. The content is split into two parts for easier navigation.
 
 ---
-
 
 ## Document Structure
 

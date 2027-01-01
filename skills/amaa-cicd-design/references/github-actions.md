@@ -1,6 +1,5 @@
 # GitHub Actions Reference
 
-
 ## Contents
 
 - [Use Cases (Quick Reference)](#use-cases-quick-reference)

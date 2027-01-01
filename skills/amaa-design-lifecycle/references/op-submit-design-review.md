@@ -4,9 +4,6 @@ operation: submit-design-review
 
 # Submit Design for Review
 
-
-
-
 ## Contents
 
 - When to Use
