@@ -1,6 +1,12 @@
 # Changelog
 
 All notable changes to this project will be documented in this file.
+## [2.18.0] - 2027-01-01
+
+### Bug Fixes
+
+- Require ai-maestro-plugin 3.x (#29)
+
 ## [2.17.22] - 2027-01-01
 
 ### Bug Fixes
