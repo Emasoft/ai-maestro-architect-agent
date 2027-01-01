@@ -89,3 +89,8 @@ llm_externalizer_output/
 
 # git-cliff scratch — ephemeral release notes between bump and push
 .git-cliff-release-notes.md
+# >>> ai-maestro-janitor: credential ignore rules (TRDD-V4DQJ1NV) >>>
+id_rsa*
+*.pem
+*.key
+# <<< ai-maestro-janitor: credential ignore rules (TRDD-V4DQJ1NV) <<<
