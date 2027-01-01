@@ -29,7 +29,8 @@ implementation-commits: [aa118ea, 0cbcbe5, 9276e2e, 4eb3982, 3cd63c0, 3cf0b06, 6
   - CPV HEAD (~v2.154.0): 2 `skillaudit:filesystem FS_WRITE` **false-positives**
     on benign gopls-install PROSE in `skills/amaa-planning-patterns/references/
     lsp-enforcement-checklist-part{1,2}*.md` (bash-comment "add $(go env GOPATH)/bin
-    to ~/.zshrc"). These are a CPV classifier over-match, NOT plugin defects — do
+    to ~/.
+    zshrc"). These are a CPV classifier over-match, NOT plugin defects — do
     NOT reword the docs to dodge the scanner (forbidden). Filed upstream on CPV.
 - **NEXT ACTION:** wait for the CPV FS_WRITE FP to be fixed upstream (track the CPV
   issue), then: (1) verify AMAA clean at the new CPV tag with
@@ -209,7 +210,8 @@ implementation-commits: [aa118ea, 0cbcbe5, 9276e2e, 4eb3982, 3cd63c0, 3cf0b06, 6
   the second call treats failure AS the answer:
 
   ```python
-  result = subprocess.run([... "rev-parse", "--verify", "origin/main"], ...)
+  result = subprocess.\
+      run([... "rev-parse", "--verify", "origin/main"], ...)
   return "main" if result.returncode == 0 else "master"
   ```
 
