@@ -90,7 +90,7 @@ Implementation plan created: docs/plans/GH-42-user-auth.md"
 3. Create checklist in issue from plan steps:
 
 ```bash
-gh issue edit 42 --body "$(cat <<'EOF'
+gh issue edit 42 --repo "$OWNER_REPO" --body "$(cat <<'EOF'
 ## Implementation Checklist
 
 - [ ] Step 1: Write tests
@@ -108,7 +108,7 @@ EOF
 When plan step completes:
 ```bash
 # Update issue checklist
-gh issue edit 42 --body "$(sed 's/- \[ \] Step 1/- [x] Step 1/' current_body.md)"
+gh issue edit 42 --repo "$OWNER_REPO" --body "$(sed 's/- \[ \] Step 1/- [x] Step 1/' current_body.md)"
 
 # Add progress comment
 gh issue comment 42 --body "_Posted by the Claude developing the **ai-maestro-architect-agent** (the ARCHITECT role; via the shared owner gh auth)._
@@ -147,7 +147,7 @@ Check for:
 # Find orphan plans
 for plan in docs/plans/GH-*.md; do
   issue=$(echo $plan | grep -oP 'GH-\d+')
-  if ! gh issue view ${issue#GH-} &>/dev/null; then
+  if ! gh issue view ${issue#GH-} --repo "$OWNER_REPO" &>/dev/null; then
     echo "ORPHAN: $plan"
   fi
 done

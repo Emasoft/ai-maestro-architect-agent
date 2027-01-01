@@ -12,7 +12,7 @@
 ```bash
 # Scenario: Issue #123 requires API endpoint and database schema changes
 # Action: Add component labels based on architecture breakdown
-gh issue edit 123 --add-label "component:api" --add-label "component:database"
+gh issue edit 123 --add-label "component:api" --add-label "component:database" --repo "$OWNER_REPO"
 # Result: Issue now tagged with all affected components
 ```
 
@@ -34,6 +34,7 @@ gh issue edit 123 --remove-label "effort:s" --add-label "effort:m"
 # Scenario: Issue #123 is complex, needs breakdown
 # Action: Create sub-issues for each component
 gh issue create \
+  --repo "$OWNER_REPO" \
   --title "[#123] API endpoints for user authentication" \
   --body "_Posted by the Claude developing the **ai-maestro-architect-agent** (the ARCHITECT role; via the shared owner gh auth)._
 
@@ -52,6 +53,7 @@ Part of #123 - Implements REST API for auth flow" \
 # Scenario: Major architecture decision needs documentation
 # Action: Create ADR issue with appropriate labels
 gh issue create \
+  --repo "$OWNER_REPO" \
   --title "[ADR-005] PostgreSQL vs MongoDB for user storage" \
   --body "_Posted by the Claude developing the **ai-maestro-architect-agent** (the ARCHITECT role; via the shared owner gh auth)._
 

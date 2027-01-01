@@ -29,18 +29,21 @@ Break down a complex issue (epic) into smaller, component-specific sub-issues th
 
 - GitHub CLI (`gh`) installed and authenticated
 - Parent issue number
+- Target repo identified: `OWNER_REPO=<owner>/<repo>`
 - Completed architecture breakdown identifying sub-tasks
 - Component labels defined in repository
+
+> **Multi-Repo Rule**: All `gh` commands below MUST include `--repo "$OWNER_REPO"`. Determine the target repo BEFORE running any command.
 
 ## Procedure
 
 ### Step 1: Verify Parent Issue is Epic
 
 ```bash
-IS_EPIC=$(gh issue view $PARENT_ISSUE --json labels --jq '.labels[].name | select(. == "type:epic")')
+IS_EPIC=$(gh issue view $PARENT_ISSUE --repo "$OWNER_REPO" --json labels --jq '.labels[].name | select(. == "type:epic")')
 if [ -z "$IS_EPIC" ]; then
   # Mark as epic if complex
-  gh issue edit $PARENT_ISSUE --add-label "type:epic"
+  gh issue edit $PARENT_ISSUE --add-label "type:epic" --repo "$OWNER_REPO"
 fi
 ```
 
@@ -58,6 +61,7 @@ For each distinct component/task:
 
 ```bash
 gh issue create \
+  --repo "$OWNER_REPO" \
   --title "[$PARENT_ISSUE] $SUB_TASK_TITLE" \
   --body "_Posted by the Claude developing the **ai-maestro-architect-agent** (the ARCHITECT role; via the shared owner gh auth)._
 
@@ -99,14 +103,14 @@ All sub-issues must be completed before this epic can be closed."
 
 ```bash
 # Parent stays in backlog until sub-issues start
-gh issue edit $PARENT_ISSUE --add-label "status:backlog"
+gh issue edit $PARENT_ISSUE --add-label "status:backlog" --repo "$OWNER_REPO"
 ```
 
 ### Step 6: Verify Sub-Issues Created
 
 ```bash
 # Search for linked issues
-gh issue list --search "in:body #$PARENT_ISSUE"
+gh issue list --search "in:body #$PARENT_ISSUE" --repo "$OWNER_REPO"
 ```
 
 ## Example
@@ -115,9 +119,11 @@ gh issue list --search "in:body #$PARENT_ISSUE"
 
 ```bash
 PARENT=123
+OWNER_REPO="myorg/backend-api"  # Always set target repo first
 
 # Create API sub-issue
 gh issue create \
+  --repo "$OWNER_REPO" \
   --title "[#123] API endpoints for user authentication" \
   --body "_Posted by the Claude developing the **ai-maestro-architect-agent** (the ARCHITECT role; via the shared owner gh auth)._
 
@@ -143,6 +149,7 @@ Closes part of #123" \
 
 # Create Database sub-issue
 gh issue create \
+  --repo "$OWNER_REPO" \
   --title "[#123] Database schema for user storage" \
   --body "_Posted by the Claude developing the **ai-maestro-architect-agent** (the ARCHITECT role; via the shared owner gh auth)._
 

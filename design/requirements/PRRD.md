@@ -1,6 +1,6 @@
 ---
-prrd-version: 1.2
-updated: 2026-08-12T14:31:57+0200
+prrd-version: 1.3
+updated: 2027-01-01T19:10:19+0100
 project: ai-maestro-architect-agent
 project-id: autonomous
 canonical-source: design/requirements/PRRD.md

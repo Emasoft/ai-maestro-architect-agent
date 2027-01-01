@@ -138,7 +138,7 @@ Implementation of the {module_name} module as part of plan {plan_id}.
 
 **GitHub CLI command used:**
 ```bash
-gh issue create --title "[Module] {name}" --body "{body}" --label "module,priority-{priority},status-todo"
+gh issue create --repo "$OWNER_REPO" --title "[Module] {name}" --body "{body}" --label "module,priority-{priority},status-todo"
 ```
 
 **Issue number storage:**

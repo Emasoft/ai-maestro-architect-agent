@@ -29,8 +29,11 @@ Create a GitHub issue to track an Architecture Decision Record (ADR) when signif
 ## Prerequisites
 
 - GitHub CLI (`gh`) installed and authenticated
+- Target repo identified: `OWNER_REPO=<owner>/<repo>`
 - Decision context and options identified
 - Understanding of project's ADR numbering scheme
+
+> **Multi-Repo Rule**: All `gh` commands below MUST include `--repo "$OWNER_REPO"`. Determine the target repo BEFORE running any command.
 
 ## Procedure
 
@@ -38,7 +41,7 @@ Create a GitHub issue to track an Architecture Decision Record (ADR) when signif
 
 ```bash
 # Find highest existing ADR number
-LAST_ADR=$(gh issue list --search "ADR-" --json title --jq '[.[].title | capture("ADR-(?<num>[0-9]+)") | .num | tonumber] | max')
+LAST_ADR=$(gh issue list --repo "$OWNER_REPO" --search "ADR-" --json title --jq '[.[].title | capture("ADR-(?<num>[0-9]+)") | .num | tonumber] | max')
 NEXT_ADR=$((LAST_ADR + 1))
 echo "Next ADR: ADR-$(printf '%03d' $NEXT_ADR)"
 ```
@@ -58,6 +61,7 @@ ADR structure:
 ADR_NUMBER=$(printf '%03d' $NEXT_ADR)
 
 gh issue create \
+  --repo "$OWNER_REPO" \
   --title "[ADR-$ADR_NUMBER] $DECISION_TITLE" \
   --body "_Posted by the Claude developing the **ai-maestro-architect-agent** (the ARCHITECT role; via the shared owner gh auth)._
 
@@ -121,7 +125,7 @@ This implementation depends on the decision documented in [ADR-$ADR_NUMBER]."
 ### Step 5: Verify ADR Created
 
 ```bash
-gh issue view $ADR_ISSUE_NUMBER
+gh issue view $ADR_ISSUE_NUMBER --repo "$OWNER_REPO"
 ```
 
 ## Example
@@ -129,13 +133,17 @@ gh issue view $ADR_ISSUE_NUMBER
 **Scenario:** Create ADR for choosing between PostgreSQL and MongoDB for user storage.
 
 ```bash
+# Step 0: Set target repo
+OWNER_REPO="myorg/backend-api"
+
 # Step 1: Find next ADR number
-LAST_ADR=$(gh issue list --search "ADR-" --json title --jq '[.[].title | capture("ADR-(?<num>[0-9]+)") | .num | tonumber] | max // 0')
+LAST_ADR=$(gh issue list --repo "$OWNER_REPO" --search "ADR-" --json title --jq '[.[].title | capture("ADR-(?<num>[0-9]+)") | .num | tonumber] | max // 0')
 NEXT_ADR=$((LAST_ADR + 1))
 ADR_NUMBER=$(printf '%03d' $NEXT_ADR)
 
 # Step 2: Create ADR issue
 gh issue create \
+  --repo "$OWNER_REPO" \
   --title "[ADR-$ADR_NUMBER] PostgreSQL vs MongoDB for user storage" \
   --body "_Posted by the Claude developing the **ai-maestro-architect-agent** (the ARCHITECT role; via the shared owner gh auth)._
 
