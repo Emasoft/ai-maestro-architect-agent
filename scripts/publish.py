@@ -36,6 +36,7 @@ import argparse
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 from dataclasses import dataclass, field
@@ -884,6 +885,29 @@ def ensure_git_cliff_available() -> None:
         sys.exit(1)
 
 
+def scan_unpushed_commits_for_secrets(root: Path, default_branch: str) -> None:
+    """Scan every commit not yet on origin with trufflehog; exit on any finding.
+
+    Unverified candidates fail too: a token trufflehog cannot check (offline
+    service, unknown provider) is unknown, not clean.
+    """
+    if shutil.which("trufflehog") is None:
+        print(
+            f"{RED}✗ trufflehog is not installed — this release was NOT secret-scanned.{NC}\n"
+            f"  Install with: brew install trufflehog",
+            file=sys.stderr,
+        )
+        sys.exit(1)
+    run(
+        [
+            "trufflehog", "git", f"file://{root}",
+            "--since-commit", f"origin/{default_branch}",
+            "--results=verified,unknown,unverified", "--fail", "--no-update",
+        ],
+        cwd=root,
+    )
+
+
 def ensure_cliff_config(root: Path) -> None:
     """Create a default cliff.toml if the repo doesn't have one.
     The default config follows conventional-commits grouping."""
@@ -906,8 +930,7 @@ body = """
 {% for group, commits in commits | group_by(attribute=\"group\") %}
 ### {{ group | upper_first }}
 {% for commit in commits %}
-- {% if commit.breaking %}[**breaking**] {% endif %}{{ commit.message | upper_first }}\
-    {% endfor %}
+- {% if commit.breaking %}[**breaking**] {% endif %}{{ commit.message | upper_first }}{% endfor %}
 {% endfor %}\n
 """
 trim = true
@@ -1462,19 +1485,26 @@ Examples:
     print(f"\n{BLUE}=== Step 3: Language-native lint (mandatory) ==={NC}")
     language_lint_step(info)
 
+    # ── Step 3.5: Secret scan of the commits about to be pushed ──
+    # The repo is public and a pushed secret cannot be recalled, so this runs
+    # on every release, before anything is bumped.
+    print(f"\n{BLUE}=== Step 3.5: Secret scan (mandatory) ==={NC}")
+    scan_unpushed_commits_for_secrets(git_root, default_branch)
+    print(f"{GREEN}ok No secrets in the commits to push{NC}")
+
     # ── Step 4: CPV lint — applies when the repo is a claude-plugin ──
     # cpv-remote-validate lint runs markdownlint/ruff/mypy/yamllint/toml
     # across the whole tree. Any non-zero exit fails the pipeline. NO bypass.
     if info.has_kind(ProjectKind.CLAUDE_PLUGIN):
         print(f"\n{BLUE}=== Step 4: CPV lint (mandatory for claude plugins) ==={NC}")
-        # CPV is PINNED (@v5.4.0) — see the BUMP PROTOCOL note on Step 5. An
+        # CPV is PINNED (@v5.39.8) — see the BUMP PROTOCOL note on Step 5. An
         # unpinned `git+…` resolves CPV's moving default branch, so a new CPV
         # release silently changes this gate on unchanged code (observed
         # 2026-07-24: HEAD flagged 2 FS_WRITE prose false-positives that v2.153.1
         # did not — fixed upstream in CPV v3.19.0, which is why the pin could
         # move). Pinning restores a deterministic gate; it does NOT weaken it.
         run([
-            "uvx", "--from", "git+https://github.com/Emasoft/claude-plugins-validation@v5.4.0",
+            "uvx", "--from", "git+https://github.com/Emasoft/claude-plugins-validation@v5.39.8",
             "--with", "pyyaml", "cpv-remote-validate", "lint", str(plugin_root),
         ], cwd=git_root)
         print(f"{GREEN}ok CPV lint passed with zero errors{NC}")
@@ -1487,7 +1517,10 @@ Examples:
     # the strictness or work around the validator.
     if info.has_kind(ProjectKind.CLAUDE_PLUGIN):
         print(f"\n{BLUE}=== Step 5: CPV strict validate plugin (mandatory) ==={NC}")
-        # CPV is PINNED (@v5.4.0). BUMP PROTOCOL: this pin lives at FOUR sites —
+        # CPV is PINNED (@v5.39.8). Anything below v5.33.1 aborts here on every
+        # plugin: under uvx it compared its own package install with its whole
+        # repository and reported each file "deleted locally" (CPV #243, #261).
+        # BUMP PROTOCOL: this pin lives at FOUR sites —
         # scripts/publish.py (Step 4 lint + this Step 5 plugin gate),
         # .github/workflows/release.yml, .github/workflows/validate.yml. Bump ALL
         # FOUR together (a subset pin is a hole CI walks through) and ONLY after
@@ -1499,7 +1532,7 @@ Examples:
         # greppable bump beats silent drift onto a moving branch. Same
         # supply-chain fix the janitor applied to its own CPV pin.
         run([
-            "uvx", "--from", "git+https://github.com/Emasoft/claude-plugins-validation@v5.4.0",
+            "uvx", "--from", "git+https://github.com/Emasoft/claude-plugins-validation@v5.39.8",
             "--with", "pyyaml", "cpv-remote-validate", "plugin", str(plugin_root), "--strict",
         ], cwd=git_root)
         print(f"{GREEN}ok CPV strict validation passed{NC}")

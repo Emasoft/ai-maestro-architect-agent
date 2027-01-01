@@ -35,8 +35,8 @@ jobs:
         run: |
           echo "=== CPV Plugin Validation (--strict) ==="
           set +e
-          # CPV PINNED @v5.4.0 — bump in lockstep with publish.py (BUMP PROTOCOL) + release.yml.
-          uvx --from git+https://github.com/Emasoft/claude-plugins-validation@v5.4.0 \
+          # CPV PINNED @v5.39.8 — bump in lockstep with publish.py (BUMP PROTOCOL) + release.yml.
+          uvx --from git+https://github.com/Emasoft/claude-plugins-validation@v5.39.8 \
               --with pyyaml \
               cpv-remote-validate plugin . --strict --verbose --report validation-report.md
           EXIT_CODE=$?

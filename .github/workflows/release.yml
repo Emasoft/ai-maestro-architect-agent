@@ -36,8 +36,8 @@ jobs:
       - name: CPV strict validation gate (post-hoc safety net)
         run: |
           set +e
-          # CPV PINNED @v5.4.0 — bump in lockstep with publish.py (BUMP PROTOCOL) + validate.yml.
-          uvx --from git+https://github.com/Emasoft/claude-plugins-validation@v5.4.0 \
+          # CPV PINNED @v5.39.8 — bump in lockstep with publish.py (BUMP PROTOCOL) + validate.yml.
+          uvx --from git+https://github.com/Emasoft/claude-plugins-validation@v5.39.8 \
             --with pyyaml \
             cpv-remote-validate plugin . --strict
           EXIT_CODE=$?

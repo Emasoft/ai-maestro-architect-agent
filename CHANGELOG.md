@@ -5,84 +5,84 @@ All notable changes to this project will be documented in this file.
 
 ### Bug Fixes
 
-- V4.0.0 refused-is-a-column + ratified baseline payloads    
+- V4.0.0 refused-is-a-column + ratified baseline payloads
 
 ## [2.17.20] - 2026-09-29
 
 ### Refactor
 
-- Delete dead do_bump() — stale twin of the fixed path    
+- Delete dead do_bump() — stale twin of the fixed path
 
 ## [2.17.19] - 2026-09-29
 
 ### Bug Fixes
 
-- README drift-fail tightened and made tree-clean (review round 3)    
+- README drift-fail tightened and made tree-clean (review round 3)
 
 ## [2.17.18] - 2026-09-29
 
 ### Bug Fixes
 
-- Stage README.md with the release commit    
-- Review round-2 findings on the changelog/README wave    
+- Stage README.md with the release commit
+- Review round-2 findings on the changelog/README wave
 
 ## [2.17.17] - 2026-09-29
 
 ### Bug Fixes
 
-- Changelog headings render as headings, not code blocks    
+- Changelog headings render as headings, not code blocks
 
 ## [2.17.16] - 2026-09-29
 
 ### Miscellaneous
 
-- TRDD-6YT0RQZE complete — v2.17.15 published, close-out done    
+- TRDD-6YT0RQZE complete — v2.17.15 published, close-out done
 
 ## [2.17.15] - 2026-09-29
 
 ### Bug Fixes
 
-- Executable bit on test_template_self_id.py — ruff EXE001 gate (TRDD-6YT0RQZE)    
+- Executable bit on test_template_self_id.py — ruff EXE001 gate (TRDD-6YT0RQZE)
 
 ### Documentation
 
-- Run_git_cliff docstring matches the --prepend invocation (TRDD-G4OVFAJI follow-up)    
-- Call-site comment names the real flags (TRDD-G4OVFAJI follow-up 2)    
-- Caveat replaced with the measured fresh-file fact (TRDD-G4OVFAJI follow-up 3)    
-- Add TRDD-6YT0RQZE — adopt GOV-R41 + G1.2 bylines + 3.0.0 citation fix (issue 27)    
-- TRDD-6YT0RQZE todo — wave starting    
-- TRDD-6YT0RQZE dev — workers dispatching    
-- TRDD-6YT0RQZE — unblock-when to frontmatter, owner id corrected (review round 3)    
-- TRDD-6YT0RQZE — body prose predicate removed (frontmatter field is canonical)    
-- Cite 3-pillars spec 3.0.0 (pushed canon) in sub-agents + kanban skill (TRDD-6YT0RQZE)    
-- TRDD-6YT0RQZE — acceptance-report requirements recorded on-card (review finding 6c)    
-- TRDD-6YT0RQZE — predicate trigger/action wording, placeholder project-id note (review round 4)    
-- TRDD-6YT0RQZE testing — suite 407 passed/3 skipped, acceptance report posted (issue 27 comment 5889515893)    
-- README version 2.17.14 + complete 27-skill inventory (TRDD-6YT0RQZE docs pass)    
-- TRDD-6YT0RQZE ai_review — canonical pipeline publish next (v2.17.15)    
-- TRDD-6YT0RQZE — implementation-commits populated before archive freeze    
+- Run_git_cliff docstring matches the --prepend invocation (TRDD-G4OVFAJI follow-up)
+- Call-site comment names the real flags (TRDD-G4OVFAJI follow-up 2)
+- Caveat replaced with the measured fresh-file fact (TRDD-G4OVFAJI follow-up 3)
+- Add TRDD-6YT0RQZE — adopt GOV-R41 + G1.2 bylines + 3.0.0 citation fix (issue 27)
+- TRDD-6YT0RQZE todo — wave starting
+- TRDD-6YT0RQZE dev — workers dispatching
+- TRDD-6YT0RQZE — unblock-when to frontmatter, owner id corrected (review round 3)
+- TRDD-6YT0RQZE — body prose predicate removed (frontmatter field is canonical)
+- Cite 3-pillars spec 3.0.0 (pushed canon) in sub-agents + kanban skill (TRDD-6YT0RQZE)
+- TRDD-6YT0RQZE — acceptance-report requirements recorded on-card (review finding 6c)
+- TRDD-6YT0RQZE — predicate trigger/action wording, placeholder project-id note (review round 4)
+- TRDD-6YT0RQZE testing — suite 407 passed/3 skipped, acceptance report posted (issue 27 comment 5889515893)
+- README version 2.17.14 + complete 27-skill inventory (TRDD-6YT0RQZE docs pass)
+- TRDD-6YT0RQZE ai_review — canonical pipeline publish next (v2.17.15)
+- TRDD-6YT0RQZE — implementation-commits populated before archive freeze
 
 ### Features
 
-- Cite GOV-R41 by number; align failed-card teaching to pushed spec 3.0.0 (TRDD-6YT0RQZE)    
-- PRRD G1.2 byline in every GitHub post-body template; AMP self-id modeled (TRDD-6YT0RQZE)    
+- Cite GOV-R41 by number; align failed-card teaching to pushed spec 3.0.0 (TRDD-6YT0RQZE)
+- PRRD G1.2 byline in every GitHub post-body template; AMP self-id modeled (TRDD-6YT0RQZE)
 
 ### Memory
 
-- Trim ATOM-7KWW-K57Q desc to the 200-char cap    
-- Split oversized ATOM-S4SF-VMIJ into two facts (janitor split pass)    
+- Trim ATOM-7KWW-K57Q desc to the 200-char cap
+- Split oversized ATOM-S4SF-VMIJ into two facts (janitor split pass)
 
 ## [2.17.14] - 2026-09-28
 
 ### Bug Fixes
 
-- Cliff --prepend not -o — regeneration was discarding tagged history    
+- Cliff --prepend not -o — regeneration was discarding tagged history
 
 ## [2.17.13] - 2026-09-28
 
 ### Documentation
 
-- Backfill the 2.17.12 entry with the real ledger (TRDD-G4OVFAJI)    
+- Backfill the 2.17.12 entry with the real ledger (TRDD-G4OVFAJI)
 
 ## [2.17.12] - 2026-09-28
 

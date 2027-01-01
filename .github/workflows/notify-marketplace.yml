@@ -62,12 +62,18 @@ jobs:
             }
 
       - name: Job summary
+        # Step outputs go through env, never straight into the script text:
+        # a crafted plugin.json value would otherwise run as shell code.
+        env:
+          PLUGIN_NAME: ${{ steps.plugin.outputs.name }}
+          PLUGIN_VERSION: ${{ steps.plugin.outputs.version }}
+          PLUGIN_REF: ${{ steps.plugin.outputs.ref }}
         run: |
           {
             echo "## Marketplace Notification"
             echo ""
-            echo "- Plugin: ${{ steps.plugin.outputs.name }}"
-            echo "- Version: ${{ steps.plugin.outputs.version }}"
-            echo "- Ref: ${{ steps.plugin.outputs.ref }}"
-            echo "- Target: ${{ env.MARKETPLACE_OWNER }}/${{ env.MARKETPLACE_REPO }}"
+            echo "- Plugin: $PLUGIN_NAME"
+            echo "- Version: $PLUGIN_VERSION"
+            echo "- Ref: $PLUGIN_REF"
+            echo "- Target: $MARKETPLACE_OWNER/$MARKETPLACE_REPO"
           } >> "$GITHUB_STEP_SUMMARY"
