@@ -72,6 +72,9 @@ Cargo.lock
 !.claude/project/memory/**
 # ...but NOT the regeneratable memgrep sqlite index (cache, not knowledge).
 .claude/project/memory/.memgrep/
+# ...nor the janitor detector reports (regenerated on every scan, not knowledge).
+# Left untracked they keep the tree dirty, and publish.py refuses a dirty tree.
+.claude/project/memory/memory-*-proposed.md
 
 # Janitor per-project state/logs (regeneratable — see ~/.claude/rules/janitor-footprint.md)
 /.janitor/
