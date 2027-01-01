@@ -329,8 +329,9 @@ build-linux:
 
     - name: Create AppImage
       run: |
-        wget -q https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-x86_64.AppImage
-        chmod +x linuxdeploy-x86_64.AppImage
+        # Keep the downloaded tool out of the checkout so it cannot end up in an artifact.
+        wget -q -O "$RUNNER_TEMP/linuxdeploy.AppImage" https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-x86_64.AppImage
+        chmod +x "$RUNNER_TEMP/linuxdeploy.AppImage"
 
         mkdir -p AppDir/usr/bin AppDir/usr/share/applications AppDir/usr/share/icons/hicolor/256x256/apps
 
@@ -338,7 +339,7 @@ build-linux:
         cp assets/myapp.desktop AppDir/usr/share/applications/
         cp assets/icon.png AppDir/usr/share/icons/hicolor/256x256/apps/myapp.png
 
-        ./linuxdeploy-x86_64.AppImage \
+        "$RUNNER_TEMP/linuxdeploy.AppImage" \
           --appdir AppDir \
           --output appimage \
           --desktop-file assets/myapp.desktop

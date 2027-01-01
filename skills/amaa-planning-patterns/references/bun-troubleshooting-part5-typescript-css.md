@@ -216,9 +216,8 @@ After building, verify the declarations are correct:
 # Check that .d.ts files exist
 ls -R dist/*.d.ts
 
-# Test TypeScript import
-echo "import { MyFunction } from './dist/index.js';" > test-import.ts
-tsc --noEmit test-import.ts
+# Type-check the generated declarations
+tsc --noEmit dist/index.d.ts
 ```
 
 ### When This Issue Occurs

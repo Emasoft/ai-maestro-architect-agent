@@ -38,8 +38,8 @@ When AI Maestro is unavailable:
    > **Note**: This offline fallback is ONLY for when AI Maestro is completely unreachable. Under normal conditions, always use `amp-send`.
 
    ```bash
-   mkdir -p .claude/queue/outbox
-   cat > ".claude/queue/outbox/${RECIPIENT}-$(date +%s).json" <<EOF
+   QUEUE_DIR="${CLAUDE_PROJECT_DIR:-$PWD}/.claude/queue/outbox"; mkdir -p "$QUEUE_DIR"
+   cat > "$QUEUE_DIR/${RECIPIENT}-$(date +%s).json" <<EOF
    {
      "to": "${RECIPIENT}",
      "subject": "Design Delivery: ${PROJECT_NAME}",
@@ -125,8 +125,8 @@ Orchestrator should pick up handoff file and begin module assignment.
 
 3. **Queue GitHub operations**:
    ```bash
-   mkdir -p .claude/queue/github
-   cat > ".claude/queue/github/op-$(date +%s).json" <<EOF
+   QUEUE_DIR="${CLAUDE_PROJECT_DIR:-$PWD}/.claude/queue/github"; mkdir -p "$QUEUE_DIR"
+   cat > "$QUEUE_DIR/op-$(date +%s).json" <<EOF
    {
      "operation": "issue_create",
      "title": "Design: ${PROJECT_NAME}",

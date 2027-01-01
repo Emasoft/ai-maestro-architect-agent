@@ -90,17 +90,17 @@ When available, use these tools to minimize context consumption:
 ## Skill References for Removed Content
 
 > For **GitHub Actions workflow templates** (CI, release, security), see amaa-cicd-design skill → references/github-actions-templates.md
-
+>
 > For **cross-platform build configurations** (runners matrix, platform-specific settings), see amaa-cicd-design skill → references/cross-platform-builds.md
-
+>
 > For **secret management** (hierarchy, rotation, setup scripts), see amaa-cicd-design skill → references/secret-management.md
-
+>
 > For **TDD enforcement** (coverage gates, branch protection), see amaa-cicd-design skill → references/tdd-enforcement.md
-
+>
 > For **release automation** (publish workflows, app store uploads), see amaa-cicd-design skill → references/release-automation.md
-
+>
 > For **debugging workflows** (actionlint, act, local testing), see amaa-cicd-design skill → references/devops-debugging.md
-
+>
 > For **RULE 14 compliance** (user requirement immutability), see amaa-design-lifecycle skill → references/rule-14-enforcement.md
 
 ## Role with Orchestrator

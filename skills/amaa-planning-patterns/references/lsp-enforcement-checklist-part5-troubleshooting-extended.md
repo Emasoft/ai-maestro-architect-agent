@@ -43,7 +43,7 @@ java --version  # Should be JDK 11+
 **Solution:**
 ```bash
 # Set JAVA_HOME (adjust path for your platform)
-# macOS: export JAVA_HOME=$( java_home -v 17 )    # via /usr/.../java_home
+# macOS: export JAVA_HOME="$(java_home -v 17)"    # java_home ships with macOS, in the system libexec folder
 # Linux: export JAVA_HOME=<jvm-install-dir>/java-17-openjdk
 
 # Verify path

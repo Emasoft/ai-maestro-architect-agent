@@ -93,8 +93,7 @@ Invalid: UUID-20250129-0001    (wrong prefix)
 
 2. Fix permissions:
    ```bash
-   chmod 755 design/
-   chmod 755 design/pdr/
+   chmod -R u+rwX design/
    ```
 
 ### File Created But Validation Fails
@@ -295,8 +294,8 @@ ls -la design/
 # Fix ownership (replace USER with your username)
 sudo chown -R USER:USER design/
 
-# Fix permissions
-chmod -R 755 design/
+# Fix permissions (capital X: folders stay enterable, documents do not become executable)
+chmod -R u+rwX,go+rX design/
 ```
 
 ### Cannot Read Files

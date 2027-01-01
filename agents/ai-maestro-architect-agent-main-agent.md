@@ -263,9 +263,9 @@ Send messages to AMCOS using the `amp-send` CLI with the appropriate Recipient, 
 
 > For complete message templates (acknowledgment, clarification, completion, blocker, handoff), see **amaa-design-communication-patterns/references/ai-maestro-message-templates.md**
 > For ACK timeout handling and response decisions, see **amaa-design-communication-patterns/references/message-response-decision-tree.md**
-
+>
 > For message examples (acknowledgment, clarification, completion), see **amaa-design-communication-patterns/references/ai-maestro-message-examples.md**
-
+>
 > For CSS framework guidelines, see **amaa-design-lifecycle/references/style-guidelines.md**
 
 ## Sub-Agent Reporting Rules

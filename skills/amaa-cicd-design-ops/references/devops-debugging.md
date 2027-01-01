@@ -32,6 +32,7 @@ Usage:
 
 from pathlib import Path
 import subprocess
+import tempfile
 import yaml
 import argparse
 
@@ -85,10 +86,12 @@ class WorkflowDebugger:
         if 'run' in step:
             # NEVER hand step['run'] to a shell-enabled subprocess
             # call -- that is command injection. Write the script to
-            # a file and run it as an argv list instead:
-            script = Path('.debug-step.sh')
-            script.write_text(step['run'])
-            _run(['bash', str(script)], check=True)
+            # a private temp file (never into the repository) and run
+            # it as an argv list instead:
+            with tempfile.TemporaryDirectory() as tmp_dir:
+                script = Path(tmp_dir) / 'step.sh'
+                script.write_text(step['run'])
+                _run(['bash', str(script)], check=True)
         elif 'uses' in step:
             print(f"[SKIP] Action: {step['uses']}")
 
